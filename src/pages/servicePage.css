@@ -307,3 +307,7 @@
 #prospectus-dialog label {display:block;margin:12px 0;font-weight:700}
 #prospectus-dialog input {display:block;width:100%;padding:10px;border:1px solid #86909b;border-radius:4px;background:white;color:#101f39;font-size:16px}
 #prospectus-dialog form button {width:100%;margin-top:12px}
+
+.jrs-home .service-page-lead .academy-overview { margin: 0; min-width: 0; }
+.academy-overview video { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; background: #101e36; border-radius: 4px 24px 4px 4px; }
+.academy-overview .btn { margin-top: .85rem; }
