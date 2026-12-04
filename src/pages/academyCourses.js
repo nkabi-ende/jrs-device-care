@@ -66,7 +66,7 @@ export function renderAcademyCourses() {
         <div><dt>Intermediate</dt><dd>Digital circuits, instrument use, schematic reading, laptop and wearable hardware and diagnostics.</dd></div>
         <div><dt>Advanced</dt><dd>Schematic-led diagnosis, electronic component work and selected peripheral repairs.</dd></div>
       </dl>
-      <p>JRs Device Care Academy issues its own Genius Device Care Technician Certificate of Completion. The registered occupational qualification has separate workplace experience and external assessment requirements.</p>
+      <p>JRs Device Care Academy issues the JRs Device Care Technician Certificate of Completion. The registered occupational qualification has separate workplace experience and external assessment requirements.</p>
     </details>
   </section>`;
 }
@@ -77,7 +77,7 @@ export function academyCourseSchema() {
     "@context": "https://schema.org",
     "@graph": courses.map(course => ({
       "@type": "Course", "@id": base + "#" + course.id, url: base + "#" + course.id,
-      name: "Genius Device Care Technician — " + course.name, description: course.description,
+      name: "JRs Device Care Technician — " + course.name, description: course.description,
       provider: { "@type": "Organization", name: "JRs Device Care", url: siteOrigin },
       offers: { "@type": "Offer", category: "Paid", price: course.fee, priceCurrency: "ZAR", url: base + "#" + course.id },
     })),
