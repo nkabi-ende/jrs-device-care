@@ -1,7 +1,8 @@
 export function initializeProspectus() {
   const dialog = document.querySelector('#prospectus-dialog');
+  if (!dialog) return;
   const form = dialog.querySelector('form');
-  const trigger = document.querySelector('[data-prospectus]');
+  const triggers = Array.from(document.querySelectorAll('[data-prospectus]'));
   const submit = form.querySelector('[type=submit]');
   const status = form.querySelector('[role=status]');
   const dismiss = dialog.querySelector('[data-dismiss]');
@@ -9,13 +10,15 @@ export function initializeProspectus() {
   let id = crypto.randomUUID();
   let previousDetails;
   let href;
+  let activeTrigger;
 
-  function open() {
+  function open(event) {
+    activeTrigger = event?.currentTarget ?? triggers[0];
     if (!dialog.open) dialog.showModal();
   }
   function close() {
     dialog.close();
-    trigger.focus({ preventScroll: true });
+    activeTrigger?.focus({ preventScroll: true });
   }
 
   async function download(event) {
@@ -57,7 +60,7 @@ export function initializeProspectus() {
     }
   }
 
-  trigger.addEventListener('click', open);
+  triggers.forEach(trigger => trigger.addEventListener('click', open));
   dismiss.addEventListener('click', close);
   form.addEventListener('submit', download);
   open();
@@ -65,7 +68,7 @@ export function initializeProspectus() {
     controller.abort();
     if (href) URL.revokeObjectURL(href);
     dialog.close();
-    trigger.removeEventListener('click', open);
+    triggers.forEach(trigger => trigger.removeEventListener('click', open));
     dismiss.removeEventListener('click', close);
     form.removeEventListener('submit', download);
   };

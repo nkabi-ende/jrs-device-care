@@ -18,7 +18,7 @@ function renderDetails(topic, preferredCourse){
    + field('experience', 'Repair experience', ['Complete beginner', 'Some self-taught experience', 'Working technician'])
    + field('goal', 'What would you like to achieve?', ['Start a repair business', 'Find repair work', 'Improve my existing skills', 'Learn for personal use'])
    + field('study', 'What would you like help with?', ['Enrolment steps', 'Course schedule or fast track', 'In-person theory availability', 'Payment information', 'Course content and equipment']);
- hint = 'Beginner is R10,000 on Black Friday (usually R12,000). Intermediate includes Beginner. Advanced covers all three levels in six weeks fast-track or up to two months. We will confirm your timetable and workshop arrangements.';
+ hint = 'Beginner is R9,990, Intermediate R15,990 total and Advanced R22,990 total. Ask us to confirm your timetable, workshop arrangements and enrolment terms.';
  }else if(/commercial|corporate|business/i.test(topic)){
  html=field('company','Company / organisation','Your business name')+field('sector','Industry',['Education','Retail','Healthcare','Hospitality','Logistics','Office / professional services','Other'])+field('fleet','Approximate device count',['1–10','11–50','51–200','201+'])+field('devices','Device types','e.g. laptops, POS terminals, phones')+field('support','Support needed',['One-off bulk repairs','Ongoing maintenance','Fleet assessment','Device supply','Other'])+field('urgency','When do you need support?',['Urgent — business affected','Within a week','Within a month','Planning ahead']);hint='Tell us about your fleet so we can scope the right support.';
  }else if(/pre-owned|shop|buy|sales|iPhone|Samsung|laptop|tablet/i.test(topic)&&!/repair/i.test(topic)){

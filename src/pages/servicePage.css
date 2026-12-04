@@ -311,3 +311,11 @@
 .jrs-home .service-page-lead .academy-overview { margin: 0; min-width: 0; }
 .academy-overview video { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; background: #101e36; border-radius: 4px 24px 4px 4px; }
 .academy-overview .btn { margin-top: .85rem; }
+.academy-hero-photo { display: block; width: 100%; height: auto; border-radius: 4px 24px 4px 4px; }
+.jrs-home .academy-note { font-size: .9rem; }
+.course-kit { padding: .85rem 1rem; background: #ffbd1629; border-inline-start: 3px solid #e0a306; }
+.course-kit p { margin: .25rem 0 0; }
+.jrs-home .course-card details { padding-block: .85rem; border-color: #8490a28c; }
+.jrs-home .course-card details p { margin: .5rem 0 0; }
+.jrs-home .course-card .course-guide-link { margin: .5rem 0 1rem; }
+.academy-career .course-guide-link { display: inline-block; }
