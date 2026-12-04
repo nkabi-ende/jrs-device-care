@@ -319,3 +319,104 @@
 .jrs-home .course-card details p { margin: .5rem 0 0; }
 .jrs-home .course-card .course-guide-link { margin: .5rem 0 1rem; }
 .academy-career .course-guide-link { display: inline-block; }
+
+html:has(.academy-page) { scroll-padding-top: 0; }
+.jrs-home:has(.academy-page) header { background: #f5f1e7; }
+.jrs-home .academy-page {
+  --academy-navy: #0c203c;
+  --academy-gold: #ffbd16;
+  --academy-border: #d8d4ca;
+}
+.jrs-home .academy-page :is(#curriculum, #intakes, #faq, .course-card) { scroll-margin-top: 106px; }
+.jrs-home .academy-kicker {
+  margin: 0 0 .8rem;
+  color: #6e510e;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.jrs-home .academy-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  margin-block: clamp(18px, 4vw, 56px) 0;
+  padding: clamp(24px, 5vw, 65px);
+  border-radius: 6px 36px 6px 6px;
+  background: var(--academy-navy);
+  color: #fff;
+}
+.jrs-home .academy-hero h1 {
+  margin: 0 0 1rem;
+  max-width: 13ch;
+  color: inherit;
+  font-size: clamp(2.35rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+.jrs-home .academy-hero__intro { max-width: 45ch; margin: 0 0 1.4rem; color: #dae4ef; }
+.jrs-home .academy-hero .academy-kicker { color: #ffcb5b; }
+.jrs-home .academy-hero__fee { display: flex; align-items: center; gap: 14px; color: #fff; margin: 0 0 1.2rem; }
+.academy-hero__fee strong { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -.06em; }
+.academy-hero__fee span { font-size: .875rem; line-height: 1.4; color: #dae4ef; }
+.academy-hero__media { margin: 0; min-width: 0; }
+.academy-hero__media img { width: 100%; display: block; aspect-ratio: 8 / 6; object-fit: cover; border-radius: 4px 26px 4px 4px; }
+.academy-hero__media figcaption { margin-top: .55rem; font-size: .8rem; color: #c4cfdb; }
+.jrs-home .academy-hero__intakes { display: inline-block; margin-top: 1rem; color: #f3e1af; font-weight: 700; font-size: .94rem; text-decoration: underline; text-underline-offset: .2em; }
+.jrs-home .academy-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.jrs-home .academy-page .btn { min-height: 48px; padding: .75rem 1.05rem; font-size: .94rem; line-height: 1.3; text-align: center; border: 1px solid transparent; border-radius: 4px; }
+.jrs-home .academy-page .btn.outline { border-color: #998e76; }
+.jrs-home .academy-hero .btn.outline, .jrs-home .academy-final .btn.outline { color: #fff; border-color: #8094af; }
+.jrs-home .academy-page .course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); }
+.jrs-home .academy-page .course-card { padding: clamp(17px, 2.3vw, 30px); border-radius: 5px 22px 5px 5px; border-color: var(--academy-border); }
+.jrs-home .academy-page .course-card:first-child { border-color: #1a3556; }
+.jrs-home .academy-page .course-label { margin: 0; min-height: 2.7em; font-size: .875rem; line-height: 1.35; }
+.jrs-home .academy-page .course-card h3 { margin-top: .3rem; }
+.jrs-home .academy-page .course-scope { margin: .4rem 0 1rem; }
+.jrs-home .academy-page .course-description { margin: 0 0 .65rem; line-height: 1.5; }
+.jrs-home .academy-page .course-card ul { margin-bottom: 1.2rem; }
+.jrs-home .academy-page .course-kit { margin-top: auto; }
+.jrs-home .academy-page .course-card:first-child .course-kit { background: #ffbd161c; }
+.jrs-home .academy-page .course-actions { display: grid; gap: .35rem; margin-top: 1.05rem; text-align: center; }
+.jrs-home .academy-page .course-actions .course-guide-link { margin: 0; font-size: .875rem; }
+.jrs-home .academy-page .course-actions .course-enquire { width: 100%; min-height: 56px; }
+.jrs-home .academy-page .course-card:not(:first-child) .course-enquire { background: var(--academy-navy); color: #fff; }
+.jrs-home .academy-page :is(.academy-intakes, .academy-pathways, .academy-final) {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center; gap: clamp(18px, 3vw, 42px);
+  padding: clamp(20px, 4vw, 45px); border-radius: 5px 22px 5px 5px;
+}
+.jrs-home .academy-intakes { background: #e9e5da; }
+.jrs-home .academy-intakes__months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.jrs-home .academy-intakes__months .btn { background: #fcfaf3; }
+.jrs-home .academy-pathways { margin-top: clamp(28px, 6vw, 78px); background: #fdfbf5; border: 1px solid var(--academy-border); }
+.jrs-home .academy-pathways__cards { display: grid; gap: 1rem; }
+.jrs-home .academy-pathways__cards article { padding-left: 1rem; border-left: 2px solid #d9a121; }
+.jrs-home .academy-pathways__cards h3 { margin: 0; }
+.jrs-home .academy-pathways__cards p { margin: .3rem 0 0; }
+.jrs-home .academy-page :is(.academy-intakes, .academy-pathways, .academy-final) h2 { margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); }
+.jrs-home .academy-page :is(.academy-intakes, .academy-pathways, .academy-final) > div > p:last-child { margin: .65rem 0 0; }
+.jrs-home .academy-faq { padding-block: clamp(30px, 6vw, 72px); }
+.jrs-home .academy-faq details a { text-decoration: underline; }
+.jrs-home .academy-final { margin-bottom: clamp(22px, 5vw, 60px); background: var(--academy-navy); color: #fff; }
+.jrs-home .academy-final p { color: #dae4ef; }
+.jrs-home .academy-final .academy-actions { justify-content: flex-end; }
+
+@media (max-width: 920px) {
+  .jrs-home .academy-page :is(.academy-intakes, .academy-pathways, .academy-final) { grid-template-columns: 1fr; }
+  .jrs-home .academy-final .academy-actions { justify-content: flex-start; }
+  .jrs-home .academy-page .course-grid { grid-template-columns: 1fr; }
+  .jrs-home .academy-page .course-label { min-height: 0; }
+}
+@media (max-width: 760px) {
+  .jrs-home .academy-hero { grid-template-columns: 1fr; }
+  .jrs-home .academy-hero__media img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 580px) {
+  .jrs-home:has(.academy-page) header { position: relative; }
+  body:has(.academy-page) .jrs-floating-whatsapp { display: none; }
+  .jrs-home .academy-page :is(#curriculum, #intakes, #faq, .course-card) { scroll-margin-top: 16px; }
+  .jrs-home .academy-page :is(.academy-actions, .academy-intakes__months) { display: grid; grid-template-columns: 1fr; }
+  .jrs-home .academy-page :is(.academy-actions, .academy-intakes__months) .btn { width: 100%; }
+}

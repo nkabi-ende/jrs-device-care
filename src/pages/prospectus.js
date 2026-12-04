@@ -54,7 +54,12 @@ export function initializeProspectus() {
       status.replaceChildren(link);
       link.click();
     } catch {
-      if (!controller.signal.aborted) status.textContent = 'Download unavailable. Please retry or WhatsApp 071 686 5256.';
+      if (!controller.signal.aborted) {
+        const guide = document.createElement('a');
+        guide.href = '/academy-media/course-guide.pdf';
+        guide.textContent = 'Open the prospectus PDF';
+        status.replaceChildren('The form is temporarily unavailable. ', guide);
+      }
     } finally {
       submit.disabled = false;
     }
@@ -63,7 +68,7 @@ export function initializeProspectus() {
   triggers.forEach(trigger => trigger.addEventListener('click', open));
   dismiss.addEventListener('click', close);
   form.addEventListener('submit', download);
-  open();
+  if (new URLSearchParams(window.location.search).get("prospectus") === "1") open();
   return () => {
     controller.abort();
     if (href) URL.revokeObjectURL(href);

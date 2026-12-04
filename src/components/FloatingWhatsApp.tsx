@@ -9,7 +9,7 @@ const options = [
 ];
 export default function FloatingWhatsApp() {
   const [open, setOpen] = useState(false);
-  return <aside aria-label="WhatsApp support" style={{position:'fixed',right:20,bottom:'max(20px, env(safe-area-inset-bottom))',zIndex:60,fontFamily:'Arial,sans-serif'}}>
+  return <aside className="jrs-floating-whatsapp" aria-label="WhatsApp support" style={{position:'fixed',right:20,bottom:'max(20px, env(safe-area-inset-bottom))',zIndex:60,fontFamily:'Arial,sans-serif'}}>
     {open && <section id="whatsapp-support" aria-label="Talk to JRs Device Care" style={{width:'min(340px, calc(100vw - 40px))',background:'#f5f1e7',color:'#0c203c',border:'1px solid #ccd3d8',boxShadow:'0 15px 50px #0c203c35',marginBottom:12,borderRadius:12,overflow:'hidden'}}>
       <div style={{background:'#0c203c',color:'white',padding:20,display:'flex',justifyContent:'space-between',alignItems:'center'}}><strong>JRs Device Care</strong><button onClick={()=>setOpen(false)} aria-label="Close WhatsApp help" style={{background:'none',border:0,color:'white',padding:8}}><X size={18}/></button></div>
       <div style={{padding:20}}><p style={{fontSize:15,lineHeight:1.6,color:'#0c203c',margin:'0 0 15px'}}>Hi there! Welcome to JRs Device Care. What can we help you with today?</p>

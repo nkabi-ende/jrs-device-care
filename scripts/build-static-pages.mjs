@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { academyCourseSchema, renderAcademyCourses } from '../src/pages/academyCourses.js';
+import { academyCourseSchema, renderAcademyCourses, renderAcademyIntakes } from '../src/pages/academyCourses.js';
 import { renderCctvPage, cctvSchema } from '../src/pages/cctvPage.js';
 import { renderFranchisePage } from '../src/pages/franchisePage.js';
 import { renderLandingHeader } from '../src/components/siteHeader.js';
@@ -11,7 +11,7 @@ const readText = path => readFileSync(path, 'utf8');
 const readJson = path => JSON.parse(readText(path));
 const pages = readJson('src/pages/landingPages.json');
 pages.home.html = pages.home.html.replace('<!-- home-hero -->', readText('src/pages/homeHero.html'));
-pages.academy.html = pages.academy.html.replace('<!-- academy-courses -->', renderAcademyCourses()).replace('<!-- academy-workshop -->', readText('src/pages/academyWorkshop.html'));
+pages.academy.html = pages.academy.html.replace('<!-- academy-courses -->', renderAcademyCourses()).replace('<!-- academy-intakes -->', renderAcademyIntakes());
 pages.corporate.html = pages.corporate.html.replace('<!-- business-industries -->', readText('src/pages/businessIndustries.html'));
 pages.franchise = {
   ...readJson('src/pages/franchiseMeta.json'),

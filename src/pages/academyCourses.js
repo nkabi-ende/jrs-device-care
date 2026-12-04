@@ -1,29 +1,28 @@
 import { siteOrigin } from "../lib/pageHead.js";
 
+export const academyIntakes = ["December 2026", "January 2027", "February 2027"];
+
 export const courses = [
   {
     id: "beginner", name: "Beginner", fee: 9990, scope: "2 weeks",
-    label: "Phones and tablets",
-    description: "Learn electricity, PCB basics and simple schematics. Practise phone screen and battery replacements and tablet fault assessment.",
-    skills: ["One theory week online", "Five supervised workshop days"],
-    kit: "Precision drivers, opening tools, an anti-static mat and starter supplies.",
-    evidence: "A circuit worksheet, two repair job cards and before-and-after checks.",
+    label: "Start here · Phones and tablets",
+    description: "Learn the building blocks of electronics and practise common phone and tablet repairs.",
+    highlights: ["Phone screens, batteries and basic fault finding", "One online week and five supervised workshop days"],
+    kit: "Precision tools, opening tools, an anti-static mat and starter supplies.",
   },
   {
     id: "intermediate", name: "Intermediate", fee: 15990, scope: "4 weeks total",
     label: "Laptops, wearables and soldering",
-    description: "Follow schematics, read a multimeter, diagnose laptop and smartwatch faults and practise soldering on donor boards.",
-    skills: ["Includes Beginner", "Adds an online week and five workshop days"],
+    description: "Build on Beginner with multi-device diagnostics, multimeter work and supervised soldering.",
+    highlights: ["Laptop and smartwatch diagnostics", "Includes Beginner and an additional workshop week"],
     kit: "Beginner kit plus a soldering and hot-air station, multimeter and practice boards.",
-    evidence: "A laptop case, smartwatch assessment, measurement log and inspected soldering sample.",
   },
   {
     id: "advanced", name: "Advanced", fee: 22990, scope: "6 weeks total",
     label: "Complex hardware and board repair",
-    description: "Use measurements to investigate board faults, replace complex hardware and practise microsoldering with a facilitator.",
-    skills: ["Includes all three stages", "Adds an online week and five workshop days"],
-    kit: "Full Intermediate kit, plus workshop access to microscopes, bench power supplies and specialist stations.",
-    evidence: "A complex hardware task, donor-board rework and an individual diagnostic capstone.",
+    description: "Work through complex faults, hardware replacement and board-level repairs under supervision.",
+    highlights: ["Microsoldering practice and a final repair case", "Includes all three stages"],
+    kit: "Full Intermediate kit, plus use of specialist bench equipment during the workshop.",
   },
 ];
 
@@ -32,42 +31,42 @@ export const formatFee = fee => "R" + fee.toLocaleString("en-US");
 export function renderAcademyCourses() {
   const cards = courses.map(course => `
     <article class="course-card" id="${course.id}" aria-labelledby="${course.id}-title">
-      <span class="course-label">${course.label}</span>
+      <p class="course-label">${course.label}</p>
       <h3 id="${course.id}-title">${course.name}</h3>
-      <p class="course-fee">${formatFee(course.fee)} <small>total</small></p>
+      <p class="course-fee">${formatFee(course.fee)} <small>total fee</small></p>
       <p class="course-scope">${course.scope}</p>
-      <p>${course.description}</p>
-      <ul>${course.skills.map(skill => `<li>${skill}</li>`).join("")}</ul>
+      <p class="course-description">${course.description}</p>
+      <ul>${course.highlights.map(highlight => `<li>${highlight}</li>`).join("")}</ul>
       <div class="course-kit"><strong>Kit you keep</strong><p>${course.kit}</p></div>
-      <details><summary>What you’ll demonstrate</summary><p>${course.evidence}</p></details>
-      <a class="course-guide-link" href="/academy-media/${course.id}-overview.pdf" download>${course.name} overview (PDF)</a>
-      <button class="btn course-enquire" type="button" data-enquire="Academy training" data-course="${course.id}">Enquire for ${course.name}</button>
+      <div class="course-actions">
+        <button class="btn course-enquire" type="button" data-enquire="Academy training" data-course="${course.id}">Enquire for ${course.name}</button>
+        <a class="course-guide-link" href="/academy-media/${course.id}-overview.pdf" download>${course.name} overview (PDF)</a>
+      </div>
     </article>`).join("");
 
   return `<section class="academy-levels" id="curriculum" aria-labelledby="levels-title">
-    <div class="course-heading"><div><h2 id="levels-title">Choose your repair course.</h2>
-    <p>Every level includes tools to take home, a Technician Playbook, supervised practice, individual assessment and a portfolio. Higher levels include the earlier training.</p></div>
-    <button class="btn" type="button" data-prospectus>Download the 16-page prospectus</button>
+    <div class="course-heading"><div><p class="academy-kicker">Courses and fees</p>
+    <h2 id="levels-title">Choose your repair course.</h2>
+    <p>Every level includes a take-home kit, a Technician Playbook, supervised practice and a repair portfolio. Higher tiers include the earlier stages.</p></div>
+    <button class="btn outline" type="button" data-prospectus>Get the prospectus</button></div>
+    <div class="course-grid">${cards}</div>
     <dialog id="prospectus-dialog" aria-labelledby="prospectus-title"><button type="button" data-dismiss aria-label="Close prospectus form">×</button>
     <img src="/jrs-logo.jpeg" width="44" height="44" alt="JRs Device Care Academy">
-    <h2 id="prospectus-title">Download the prospectus</h2><p>See the modules, five-day workshop plans, assessments and take-home kits for all three courses.</p>
+    <h2 id="prospectus-title">Get the Academy prospectus</h2><p>Compare courses, fees, starter kits and workshop commitments in one short guide.</p>
     <form><label>Full name<input required name="name" autocomplete="name" minlength="2" maxlength="150"></label>
     <label>Email address<input required name="email" type="email" autocomplete="email" maxlength="254"></label>
     <label>Phone number<input required name="phone" type="tel" autocomplete="tel" minlength="7" maxlength="32"></label>
-    <p class="small">JRs Academy saves your details so our enquiries team can follow up about the course.</p>
-    <button class="btn lime" type="submit">Download my prospectus</button><p role="status" aria-live="polite"></p></form></dialog></div>
-    <div class="course-grid">${cards}</div>
-    <details class="course-applications">
-      <summary>MICT SETA curriculum mapping and certificate</summary>
-      <p>Curriculum aligned to selected outcomes in the MICT SETA sector’s Mobile Computing Device Technician framework
-      (<a class="course-guide-link" href="https://regqs.saqa.org.za/viewQualification.php?id=122428">SAQA ID 122428</a>, curriculum code 672205-001-00-00).</p>
-      <dl>
-        <div><dt>Beginner</dt><dd>Electrical principles, schematic basics, safe bench work and phone and tablet hardware.</dd></div>
-        <div><dt>Intermediate</dt><dd>Digital circuits, instrument use, schematic reading, laptop and wearable hardware and diagnostics.</dd></div>
-        <div><dt>Advanced</dt><dd>Schematic-led diagnosis, electronic component work and selected peripheral repairs.</dd></div>
-      </dl>
-      <p>JRs Device Care Academy issues the JRs Device Care Technician Certificate of Completion. The registered occupational qualification has separate workplace experience and external assessment requirements.</p>
-    </details>
+    <p class="small">JRs Academy saves your details so our team can follow up about the course.</p>
+    <button class="btn lime" type="submit">Download my prospectus</button><p role="status" aria-live="polite"></p></form></dialog>
+  </section>`;
+}
+
+export function renderAcademyIntakes() {
+  return `<section class="academy-intakes" id="intakes" aria-labelledby="intakes-title">
+    <div><p class="academy-kicker">Durban workshops</p><h2 id="intakes-title">Choose your intake.</h2>
+    <p>Enquire for your preferred month and course. We’ll confirm dates, venue and available places before you book.</p></div>
+    <div class="academy-intakes__months">${academyIntakes.map(month => `
+      <button class="btn outline" type="button" data-enquire="Academy training" data-course="beginner" data-intake="${month}">${month}</button>`).join("")}</div>
   </section>`;
 }
 

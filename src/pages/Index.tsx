@@ -3,8 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { getPageHead } from "../lib/pageHead.js";
 import landingPages from "./landingPages.json";
 import homeHero from "./homeHero.html?raw";
-import { renderAcademyCourses, academyCourseSchema } from "./academyCourses.js";
-import academyWorkshop from "./academyWorkshop.html?raw";
+import { renderAcademyCourses, renderAcademyIntakes, academyCourseSchema } from "./academyCourses.js";
 import businessIndustries from "./businessIndustries.html?raw";
 import siteChrome from "../components/siteChrome.json";
 import franchiseMeta from "./franchiseMeta.json";
@@ -25,7 +24,7 @@ const pages = {
   cctv: { ...cctvMeta, html: renderCctvPage(siteChrome, cctvCss, cctvHtml) },
   ...landingPages,
   home: { ...landingPages.home, html: landingPages.home.html.replace("<!-- home-hero -->", homeHero) },
-  academy: { ...landingPages.academy, html: landingPages.academy.html.replace("<!-- academy-courses -->", renderAcademyCourses()).replace("<!-- academy-workshop -->", academyWorkshop) },
+  academy: { ...landingPages.academy, html: landingPages.academy.html.replace("<!-- academy-courses -->", renderAcademyCourses()).replace("<!-- academy-intakes -->", renderAcademyIntakes()) },
   corporate: { ...landingPages.corporate, html: landingPages.corporate.html.replace("<!-- business-industries -->", businessIndustries) },
   franchise: {
     ...franchiseMeta,
