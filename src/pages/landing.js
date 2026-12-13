@@ -1,3 +1,4 @@
+import { enquiryFields, initializeEnquiryForm } from "./enquiryForm.js";
 import { courses, academyIntakes, formatFee } from "./academyCourses.js";
 
 export function initializeLanding() {
@@ -34,8 +35,21 @@ function renderDetails(topic, preferredCourse){
  document.getElementById('status').textContent='';
 }
 kind.addEventListener('change',()=>renderDetails(kind.value));renderDetails(kind.value);
-function enquiryData(){const d=new FormData(form);const interest=String(d.get('interest'));const email='enquiries@jrsdevicecare.co.za';const lines=Array.from(d.entries()).filter(([key,value])=>key!=='interest'&&String(value).trim()).map(([key,value])=>`${({name:'Name',email:'Email',message:'Additional details'})[key]||key}: ${String(value).trim()}`);return {email,subject:'JRs Device Care — '+interest,body:'Interest: '+interest+'\n'+lines.join('\n')}}
-function openEmail(){const d=enquiryData();window.location.href='mailto:'+d.email+'?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body);document.getElementById('status').textContent='An email draft will open to enquiries@jrsdevicecare.co.za. Please review and send it in your email app.';}
-form.onsubmit=e=>{e.preventDefault();openEmail()};
-document.getElementById('emailEnquiry').onclick=()=>{if(!form.reportValidity())return;const d=enquiryData();window.open('https://wa.me/27716865256?text='+encodeURIComponent(d.subject+'\n\n'+d.body),'_blank','noopener,noreferrer');document.getElementById('status').textContent='Continue in WhatsApp to send your message. WhatsApp messages go to our phone, not the email mailbox.'};
+const status = document.getElementById("status");
+const disposeEnquiry = initializeEnquiryForm(form, status, "intake");
+document.getElementById("whatsappEnquiry").onclick = () => {
+  if (!form.reportValidity()) return;
+  const message = enquiryFields(form).map(([label, value]) => label + ": " + value).join("\n");
+  window.open("https://wa.me/27716865256?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+  status.textContent = "Continue in WhatsApp to review and send your enquiry.";
+};
+const query = new URLSearchParams(window.location.search);
+if (query.get("enquiry") === "sales") {
+  kind.value = "Pre-owned devices";
+  renderDetails(kind.value);
+  const product = query.get("product");
+  if (product) details.querySelector("#model").value = product.slice(0, 160);
+  dialog.showModal();
+}
+return disposeEnquiry;
 }

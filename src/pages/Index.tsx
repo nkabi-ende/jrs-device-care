@@ -11,6 +11,7 @@ import franchiseHtml from "./franchise.html?raw";
 import franchiseCss from "./franchise.css?raw";
 import { renderFranchisePage } from "./franchisePage.js";
 import { initializeProspectus } from "./prospectus.js";
+import { initializeEnquiryForm } from "./enquiryForm.js";
 import { initializeLanding } from "./landing.js";
 import { initializeIndustrySlideshow } from "./businessIndustries.js";
 import { initializeSiteMenu, renderLandingHeader } from "../components/siteHeader.js";
@@ -38,12 +39,20 @@ export default function Index({ page = "home" }: { page?: PageName }) {
   const root = useRef<HTMLDivElement>(null);
   const html = renderLandingHeader(content.html, path);
   useEffect(() => {
-    if (page !== "franchise" && page !== "cctv") initializeLanding();
+    const disposeLanding = page !== "franchise" && page !== "cctv" ? initializeLanding() : undefined;
+    const franchiseForm = root.current?.querySelector<HTMLFormElement>("#franchiseEnquiryForm");
+    const franchiseStatus = franchiseForm?.querySelector('[role="status"]');
+    const disposeFranchise = franchiseForm && franchiseStatus
+      ? initializeEnquiryForm(franchiseForm, franchiseStatus, "franchise")
+      : undefined;
+    if (franchiseForm) franchiseForm.hidden = false;
     const disposeCctv = page === "cctv" ? initializeCctv(root.current) : undefined;
     const disposeProspectus = page === "academy" ? initializeProspectus() : undefined;
     const disposeMenu = initializeSiteMenu(root.current);
     const disposeSlideshow = page === "corporate" ? initializeIndustrySlideshow(root.current) : undefined;
     return () => {
+      disposeLanding?.();
+      disposeFranchise?.();
       disposeCctv?.();
       disposeProspectus?.();
       disposeMenu?.();

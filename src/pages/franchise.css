@@ -121,7 +121,7 @@
 
 .franchise .franchise-contact p { color: #343b47; }
 .franchise-contact > div:first-child { max-width: 38rem; }
-.franchise-contact-actions { flex: 0 0 auto; }
+.franchise-contact-actions { flex: 0 1 27rem; min-width: 0; }
 .franchise-email { display: block; overflow-wrap: anywhere; }
 .franchise .franchise-contact a:focus-visible { outline-color: var(--ink); }
 

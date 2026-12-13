@@ -127,6 +127,10 @@ const ProductDetail = () => {
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : (<><ShoppingCart className="w-5 h-5 mr-2" />{variant?.availableForSale ? "Add to Cart" : "Sold out"}</>)}
                 </Button>
 
+                <a className="inline-block underline" href={`/contact/?enquiry=sales&product=${encodeURIComponent(product.title)}`}>
+                  Ask about this device
+                </a>
+
                 <div className="grid grid-cols-2 gap-3 pt-4">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground"><ShieldCheck className="w-4 h-4 text-primary" />30-day warranty</div>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground"><Truck className="w-4 h-4 text-primary" />Durban collection / delivery</div>

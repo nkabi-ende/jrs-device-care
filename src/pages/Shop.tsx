@@ -56,7 +56,7 @@ const Shop = () => {
             </p>
           </header>
 
-          <div className="mb-8 rounded-xl border border-border bg-card/60 p-4 text-sm text-muted-foreground"><strong className="text-foreground">Shop with clarity.</strong> Listings are sourced from our Shopify catalogue. Stock and prices are subject to availability; inspect product condition and warranty details, and contact us if anything is unclear. <a className="underline text-foreground" href="https://wa.me/27716865256?text=Hi%20JRs%2C%20I%20have%20a%20question%20about%20a%20pre-owned%20device.">Ask about a device</a>.</div>
+          <div className="mb-8 rounded-xl border border-border bg-card/60 p-4 text-sm text-muted-foreground"><strong className="text-foreground">Shop with clarity.</strong> Listings are sourced from our Shopify catalogue. Stock and prices are subject to availability; inspect product condition and warranty details, and contact us if anything is unclear. <a className="underline text-foreground" href="/contact/?enquiry=sales">Ask about a device</a>.</div>
           <div className="flex flex-wrap gap-2 mb-8">
             {CATEGORIES.map((c) => (
               <button
@@ -76,7 +76,7 @@ const Shop = () => {
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
             </div>
           ) : error ? (
-            <div className="py-20 text-center"><h2 className="text-2xl font-bold mb-4">We couldn’t load the shop right now.</h2><p>Ask our sales team about current stock and pricing.</p><a className="inline-block mt-5 underline" href="https://wa.me/27716865256?text=Hi%20JRs%2C%20what%20pre-owned%20devices%20are%20available%3F">Enquire on WhatsApp ↗</a></div>
+            <div className="py-20 text-center"><h2 className="text-2xl font-bold mb-4">We couldn’t load the shop right now.</h2><p>Ask our sales team about current stock and pricing.</p><a className="inline-block mt-5 underline" href="/contact/?enquiry=sales">Send a stock enquiry ↗</a></div>
           ) : products.length === 0 ? (
             <div className="text-center py-24 border border-dashed border-border rounded-3xl">
               <PackageSearch className="w-12 h-12 mx-auto text-muted-foreground mb-4" />

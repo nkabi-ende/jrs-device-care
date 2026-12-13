@@ -1,3 +1,5 @@
+import { enquiryFields, initializeEnquiryForm } from "./enquiryForm.js";
+
 
 export function renderCctvPage(chrome, css, html) {
   return `<style>${chrome.css}\n${css}</style><!-- site-header -->${html}${chrome.footer}`;
@@ -7,7 +9,7 @@ export function initializeCctv(root) {
   const form = root?.querySelector("#cctvQuoteForm");
   if (!form) return;
   const status = root.querySelector("#cctvStatus");
-  const email = root.querySelector("#cctvEmail");
+  const whatsapp = root.querySelector("#cctvWhatsApp");
   const property = root.querySelector("#cctvProperty");
   const count = root.querySelector("#cctvCount");
   const channels = root.querySelector("#cctvChannels");
@@ -27,25 +29,19 @@ export function initializeCctv(root) {
     link.addEventListener("click", select);
     listeners.push(() => link.removeEventListener("click", select));
   }
-  const message = () => "CCTV installation enquiry — JRs Device Care\n\n" + Array.from(new FormData(form), ([key, value]) => [key, String(value).trim()]).filter(([, value]) => value).map(([key, value]) => key + ": " + value).join("\n");
-  const openWhatsApp = event => {
-    event.preventDefault();
+  const openWhatsApp = () => {
     if (!form.reportValidity()) return;
-    window.open("https://wa.me/27716865256?text=" + encodeURIComponent(message()), "_blank", "noopener,noreferrer");
+    const message = enquiryFields(form).map(([label, value]) => label + ": " + value).join("\n");
+    window.open("https://wa.me/27716865256?text=" + encodeURIComponent("CCTV installation enquiry\n\n" + message), "_blank", "noopener,noreferrer");
     status.textContent = "Continue in WhatsApp to review and send your enquiry.";
   };
-  const openEmail = () => {
-    if (!form.reportValidity()) return;
-    window.location.href = "mailto:enquiries@jrsdevicecare.co.za?subject=" + encodeURIComponent("CCTV installation enquiry") + "&body=" + encodeURIComponent(message());
-    status.textContent = "Continue in your email app to review and send your enquiry.";
-  };
-  form.addEventListener("submit", openWhatsApp);
+  const disposeEnquiry = initializeEnquiryForm(form, status, "cctv");
   form.hidden = false;
-  email.addEventListener("click", openEmail);
+  whatsapp.addEventListener("click", openWhatsApp);
   return () => {
     form.hidden = true;
-    form.removeEventListener("submit", openWhatsApp);
-    email.removeEventListener("click", openEmail);
+    disposeEnquiry();
+    whatsapp.removeEventListener("click", openWhatsApp);
     listeners.forEach(dispose => dispose());
   };
 }

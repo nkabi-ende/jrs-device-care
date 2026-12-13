@@ -158,7 +158,33 @@
         <p>Tell us your township or town, whether you’ve identified a site, and your repair or operating experience. You can also propose a location as a property or community partner.</p>
       </div>
       <div class="franchise-contact-actions">
-        <a class="btn" href="mailto:enquiries@jrsdevicecare.co.za?subject=JRs%20Device%20Care%20franchise%20enquiry&amp;body=Name%3A%0D%0ATownship%20or%20town%20and%20province%3A%0D%0AOperator%20or%20site%20partner%3A%0D%0ASite%20status%3A%0D%0ARepair%20or%20business%20experience%3A">Open an email draft <span aria-hidden="true">↗</span></a>
+        <form id="franchiseEnquiryForm" hidden aria-label="Franchise enquiry">
+          <label for="franchiseName">Full name</label>
+          <input id="franchiseName" name="Name" autocomplete="name" required maxlength="100">
+          <label for="franchisePhone">Phone / WhatsApp</label>
+          <input id="franchisePhone" name="Phone" type="tel" autocomplete="tel" required maxlength="30">
+          <label for="franchiseEmail">Email (optional)</label>
+          <input id="franchiseEmail" name="Email" type="email" autocomplete="email" maxlength="254">
+          <label for="franchiseLocation">Town or township and province</label>
+          <input id="franchiseLocation" name="Location" required maxlength="160">
+          <label for="franchisePartner">How would you like to partner?</label>
+          <select id="franchisePartner" name="Partner type" required>
+            <option value="">Please choose</option>
+            <option>Franchise operator</option>
+            <option>Property or community partner</option>
+          </select>
+          <label for="franchiseSite">Have you identified a site?</label>
+          <select id="franchiseSite" name="Site status" required>
+            <option value="">Please choose</option>
+            <option>Yes</option>
+            <option>Still looking</option>
+            <option>I'd like to propose a site</option>
+          </select>
+          <label for="franchiseExperience">Repair or business experience</label>
+          <textarea id="franchiseExperience" name="Experience" required maxlength="1200"></textarea>
+          <button class="btn" type="submit">Send enquiry ↗</button>
+          <p class="small" role="status"></p>
+        </form>
         <a class="franchise-email" href="mailto:enquiries@jrsdevicecare.co.za">enquiries@jrsdevicecare.co.za</a>
       </div>
     </div>

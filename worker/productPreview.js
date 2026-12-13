@@ -1,3 +1,4 @@
+import { retryEnquiries, submitEnquiry } from "./enquiries.js";
 import { downloadProspectus, retryProspectusDeliveries } from "./prospectus.js";
 import { getPageHead } from "../src/lib/pageHead.js";
 import { getProductPage } from "../src/lib/productPage.js";
@@ -29,10 +30,12 @@ async function loadProduct(handle) {
 export default {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(retryProspectusDeliveries(env));
+    ctx.waitUntil(retryEnquiries(env));
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/academy/prospectus") return downloadProspectus(request, env, ctx);
+    if (url.pathname === "/api/enquiries") return submitEnquiry(request, env, ctx);
     const item = /^\/shop\/([^/]+)\/?$/.exec(url.pathname);
     if (!item || !["GET", "HEAD"].includes(request.method)) return env.ASSETS.fetch(request);
 
