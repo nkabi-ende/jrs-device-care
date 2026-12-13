@@ -1,4 +1,5 @@
-const recipient = "enquiries@jrsdevicecare.co.za";
+export const enquiriesAddress = "enquiries@jrsdevicecare.co.za";
+export const notificationSender = "notifications@alerts.jrsdevicecare.co.za";
 const table = "website_enquiries";
 const bodyLimit = 8192;
 const createTable = `CREATE TABLE IF NOT EXISTS ${table} (
@@ -68,8 +69,8 @@ async function deliver(env, id) {
     const email = new Map(fields).get("Email");
     const ref = reference(id);
     await env.ACADEMY_EMAIL.send({
-      from: { email: "academy@jrsdevicecare.co.za", name: "JRs Device Care" },
-      to: recipient,
+      from: { email: notificationSender, name: "JRs Device Care" },
+      to: enquiriesAddress,
       ...(email ? { replyTo: email } : {}),
       subject: `New JRs enquiry | ${topics[source]} | ${ref}`,
       text: [ref, new Date(job.received_at * 1000).toISOString(), "", ...fields.map(([label, value]) => `${label}: ${value}`)].join("\n"),

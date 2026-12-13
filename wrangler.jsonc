@@ -30,7 +30,7 @@
   "send_email": [
     {
       "name": "ACADEMY_EMAIL",
-      "destination_address": "enquiries@jrsdevicecare.co.za"
+      "allowed_destination_addresses": ["enquiries@jrsdevicecare.co.za"]
     }
   ],
   "ratelimits": [

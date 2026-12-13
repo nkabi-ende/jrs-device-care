@@ -1,6 +1,6 @@
 import pdf from "./prospectus.pdf";
 
-const enquiries = "enquiries@jrsdevicecare.co.za";
+import { enquiriesAddress, notificationSender } from "./enquiries.js";
 const restUrl = "https://ysvpgilqqaedtcbybiik.supabase.co/rest/v1/academy_prospectus_requests?on_conflict=id";
 const table = "academy_prospectus_requests";
 const now = "unixepoch()";
@@ -24,14 +24,14 @@ async function notify(env, lead) {
   if (env.JRS_ZOHO_FLOW_URL) {
     const result = await fetch(env.JRS_ZOHO_FLOW_URL, {
       method: "POST", headers: { "Content-Type": "application/json" }, redirect: "error",
-      body: JSON.stringify({ event: "academy.prospectus_requested", recipient: enquiries, ...lead }),
+      body: JSON.stringify({ event: "academy.prospectus_requested", recipient: enquiriesAddress, ...lead }),
       signal: AbortSignal.timeout(8000),
     });
     if (!result.ok) throw new Error("Zoho Flow did not accept the notification");
     return;
   }
   await env.ACADEMY_EMAIL.send({
-    from: { email: "academy@jrsdevicecare.co.za", name: "JRs Device Care Academy" }, to: enquiries,
+    from: { email: notificationSender, name: "JRs Device Care Academy" }, to: enquiriesAddress,
     subject: "Academy prospectus request",
     text: ["A learner requested the 16-page Academy prospectus.", "", lead.full_name, lead.email, lead.phone,
       "", "Request ID: " + lead.id].join("\n"),
