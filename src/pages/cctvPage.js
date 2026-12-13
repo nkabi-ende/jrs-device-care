@@ -1,4 +1,4 @@
-import { enquiryFields, initializeEnquiryForm } from "./enquiryForm.js";
+import { initializeEnquiryForm } from "./enquiryForm.js";
 
 
 export function renderCctvPage(chrome, css, html) {
@@ -9,7 +9,6 @@ export function initializeCctv(root) {
   const form = root?.querySelector("#cctvQuoteForm");
   if (!form) return;
   const status = root.querySelector("#cctvStatus");
-  const whatsapp = root.querySelector("#cctvWhatsApp");
   const property = root.querySelector("#cctvProperty");
   const count = root.querySelector("#cctvCount");
   const channels = root.querySelector("#cctvChannels");
@@ -29,19 +28,11 @@ export function initializeCctv(root) {
     link.addEventListener("click", select);
     listeners.push(() => link.removeEventListener("click", select));
   }
-  const openWhatsApp = () => {
-    if (!form.reportValidity()) return;
-    const message = enquiryFields(form).map(([label, value]) => label + ": " + value).join("\n");
-    window.open("https://wa.me/27716865256?text=" + encodeURIComponent("CCTV installation enquiry\n\n" + message), "_blank", "noopener,noreferrer");
-    status.textContent = "Continue in WhatsApp to review and send your enquiry.";
-  };
   const disposeEnquiry = initializeEnquiryForm(form, status, "cctv");
   form.hidden = false;
-  whatsapp.addEventListener("click", openWhatsApp);
   return () => {
     form.hidden = true;
     disposeEnquiry();
-    whatsapp.removeEventListener("click", openWhatsApp);
     listeners.forEach(dispose => dispose());
   };
 }

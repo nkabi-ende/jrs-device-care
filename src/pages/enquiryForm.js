@@ -6,14 +6,15 @@ export function enquiryFields(form) {
 }
 
 export function initializeEnquiryForm(form, status, source) {
-  const submit = form.querySelector('[type="submit"]');
+  const buttons = [...form.querySelectorAll('[type="submit"]')];
   const controller = new AbortController();
   let lastPayload;
   let id;
 
   async function send(event) {
     event.preventDefault();
-    if (submit.disabled || !form.reportValidity()) return;
+    if (buttons[0].disabled || !form.reportValidity()) return;
+    const continueOnWhatsApp = event.submitter?.hasAttribute("data-whatsapp");
 
     const fields = enquiryFields(form);
     const payload = JSON.stringify(fields);
@@ -21,7 +22,7 @@ export function initializeEnquiryForm(form, status, source) {
       id = crypto.randomUUID();
       lastPayload = payload;
     }
-    submit.disabled = true;
+    buttons.forEach(button => { button.disabled = true; });
     status.textContent = "Sending your enquiry…";
 
     try {
@@ -38,10 +39,22 @@ export function initializeEnquiryForm(form, status, source) {
         return;
       }
       status.textContent = "Enquiry received. Your reference is " + result.reference + ".";
+      if (continueOnWhatsApp) {
+        const link = document.createElement("a");
+        const details = fields.map(([label, value]) => label + ": " + value);
+        const message = ["Hi JRs Device Care, I'd like to follow up on my enquiry.", "Reference: " + result.reference,
+          "", ...details].join("\n");
+        link.href = "https://wa.me/27716865256?text=" + encodeURIComponent(message);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.textDecoration = "underline";
+        link.textContent = "Open WhatsApp ↗";
+        status.append(" ", link);
+      }
     } catch {
       if (!controller.signal.aborted) status.textContent = "We couldn't confirm your enquiry. Please try again.";
     } finally {
-      submit.disabled = false;
+      buttons.forEach(button => { button.disabled = false; });
     }
   }
 

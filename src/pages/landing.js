@@ -1,4 +1,4 @@
-import { enquiryFields, initializeEnquiryForm } from "./enquiryForm.js";
+import { initializeEnquiryForm } from "./enquiryForm.js";
 import { courses, academyIntakes, formatFee } from "./academyCourses.js";
 
 export function initializeLanding() {
@@ -37,18 +37,20 @@ function renderDetails(topic, preferredCourse){
 kind.addEventListener('change',()=>renderDetails(kind.value));renderDetails(kind.value);
 const status = document.getElementById("status");
 const disposeEnquiry = initializeEnquiryForm(form, status, "intake");
-document.getElementById("whatsappEnquiry").onclick = () => {
-  if (!form.reportValidity()) return;
-  const message = enquiryFields(form).map(([label, value]) => label + ": " + value).join("\n");
-  window.open("https://wa.me/27716865256?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-  status.textContent = "Continue in WhatsApp to review and send your enquiry.";
-};
+const topics = new Map([
+  ["repair", "Repair enquiry"],
+  ["academy", "Academy training"],
+  ["business", "Commercial services"],
+  ["sales", "Pre-owned devices"],
+  ["general", "General enquiry"],
+]);
 const query = new URLSearchParams(window.location.search);
-if (query.get("enquiry") === "sales") {
-  kind.value = "Pre-owned devices";
-  renderDetails(kind.value);
+const topic = topics.get(query.get("enquiry"));
+if (topic) {
+  kind.value = topic;
+  renderDetails(topic);
   const product = query.get("product");
-  if (product) details.querySelector("#model").value = product.slice(0, 160);
+  if (topic === "Pre-owned devices" && product) details.querySelector("#model").value = product.slice(0, 160);
   dialog.showModal();
 }
 return disposeEnquiry;

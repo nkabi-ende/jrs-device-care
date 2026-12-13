@@ -6,7 +6,7 @@ import { initializeSiteMenu, renderSiteHeader } from "./siteHeader.js";
 export default function Header() {
   const { pathname } = useLocation();
   const root = useRef<HTMLDivElement>(null);
-  const html = renderSiteHeader(pathname, { bookingHref: "https://wa.me/27716865256" });
+  const html = renderSiteHeader(pathname);
 
   useEffect(() => initializeSiteMenu(root.current), [pathname]);
 

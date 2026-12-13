@@ -82,7 +82,7 @@ const Shop = () => {
               <PackageSearch className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
               <h2 className="font-display text-2xl font-semibold mb-2">No products found</h2>
               <p className="text-muted-foreground max-w-md mx-auto">
-                We're still loading stock. Check back soon or message us on WhatsApp for current availability.
+                We're still loading stock. <a className="underline" href="/contact/?enquiry=sales">Ask about current availability</a>.
               </p>
             </div>
           ) : (

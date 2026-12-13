@@ -9,7 +9,7 @@ const destinations = [
   ["/contact", "Contact"],
 ];
 
-export function renderSiteHeader(path, { bookingHref = "/contact/", opensEnquiry = false } = {}) {
+export function renderSiteHeader(path, { bookingHref = "/contact/?enquiry=repair", opensEnquiry = false } = {}) {
   const currentPath = path.replace(/\/$/, "") || "/";
   const link = ([href, label]) => {
     const active = currentPath === href || (href === "/shop" && currentPath.startsWith("/shop/"));

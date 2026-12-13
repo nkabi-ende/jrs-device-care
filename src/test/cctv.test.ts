@@ -14,32 +14,42 @@ describe("CCTV service page", () => {
     expect(page).toContain('href="#cctv-quote">Get a CCTV quote');
     expect(page).toContain('aria-label="CCTV page navigation"');
   });
-  it("prefills quote selections and prepares a WhatsApp message only after valid input", () => {
+  it("saves a prefilled CCTV enquiry before offering its WhatsApp link", async () => {
     document.body.innerHTML = html;
     const form = document.querySelector<HTMLFormElement>("#cctvQuoteForm")!;
     expect(form.hidden).toBe(true);
     const dispose = initializeCctv(document.body);
     expect(form.hidden).toBe(false);
-    const open = vi.spyOn(window, "open").mockImplementation(() => null);
-    document.querySelector<HTMLButtonElement>("#cctvWhatsApp")!.click();
-    expect(open).not.toHaveBeenCalled();
+    const send = vi.fn().mockResolvedValue(Response.json({ reference: "JRS-test" }, { status: 202 }));
+    vi.stubGlobal("fetch", send);
+    const whatsapp = form.querySelector<HTMLButtonElement>("[data-whatsapp]")!;
+    whatsapp.click();
+    expect(send).not.toHaveBeenCalled();
     document.querySelector<HTMLAnchorElement>('[data-cctv-topic="Residential CCTV installation"]')!.click();
     document.querySelector<HTMLAnchorElement>('[data-cctv-count="8 cameras"][data-cctv-channels="4 channels"]')!.click();
     const set = (id: string, value: string) => { document.querySelector<HTMLInputElement | HTMLSelectElement>("#" + id)!.value = value; };
     set("cctvName", "Test Customer");
     set("cctvPhone", "0710000000");
     set("cctvSuburb", "Newlands West");
-    document.querySelector<HTMLButtonElement>("#cctvWhatsApp")!.click();
-    expect(open).toHaveBeenCalledTimes(1);
-    const url = new URL(String(open.mock.calls[0][0]));
+    // JSDOM 20 dispatches a plain Event for button-triggered form submissions.
+    const submit = new Event("submit", { bubbles: true, cancelable: true });
+    Object.defineProperty(submit, "submitter", { value: whatsapp });
+    form.dispatchEvent(submit);
+    expect(form.querySelector('a[href*="wa.me"]')).toBeNull();
+    await vi.waitFor(() => expect(form.querySelector('a[href*="wa.me"]')).not.toBeNull());
+    expect(send).toHaveBeenCalledTimes(1);
+    const url = new URL(form.querySelector<HTMLAnchorElement>('a[href*="wa.me"]')!.href);
     expect(url.hostname).toBe("wa.me");
-    expect(url.searchParams.get("text")).toContain("Property: Residential");
-    expect(url.searchParams.get("text")).toContain("Camera count: 8 cameras");
-    expect(url.searchParams.get("text")).toContain("Recorder channels: 4 channels");
-    expect(url.searchParams.get("text")).toContain("Service: Install my existing CCTV kit");
+    const message = url.searchParams.get("text");
+    expect(message).toContain("Reference: JRS-test");
+    expect(message).toContain("Property: Residential");
+    expect(message).toContain("Camera count: 8 cameras");
+    expect(message).toContain("Recorder channels: 4 channels");
+    expect(message).toContain("Service: Install my existing CCTV kit");
     dispose?.();
     expect(form.hidden).toBe(true);
   });
+
   it("sends quote details directly and reuses the same submission ID on retry", async () => {
     document.body.innerHTML = html;
     const dispose = initializeCctv(document.body);
