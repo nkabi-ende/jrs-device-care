@@ -73,6 +73,15 @@ for (const [key,p] of routes) {
   let html=shell.replace(/<title>[\s\S]*?<\/title>/g,'').replace(/<meta\b[^>]*(?:name|property)=["'](?:description|og:[^"']*|twitter:[^"']*)["'][^>]*>/g,'').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/g,'').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
   const tags = renderPageHead(getPageHead(p, path), getPageSchema(key, p, path));
   html = html.replace('</head>', () => tags + '</head>');
+  const head = html.split('</head>')[0];
+  const metadataKeys = [...head.matchAll(/<meta\b[^>]*(?:name|property)=["'](description|og:[^"']*|twitter:[^"']*)["'][^>]*>/gi)].map(match => match[1].toLowerCase());
+  const expectedKeys = getPageHead(p, path).meta.map(tag => tag.property || tag.name);
+  if (metadataKeys.length !== expectedKeys.length || expectedKeys.some(key => metadataKeys.filter(value => value === key).length !== 1)) {
+    throw new Error(`Missing or duplicate social metadata for ${path}`);
+  }
+  if ([...head.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)].length !== 1) {
+    throw new Error(`Expected one canonical URL for ${path}`);
+  }
   if(p.html)html=html.replace('<div id="root"></div>',`<div id="root"><div class="jrs-home">${renderLandingHeader(p.html, path)}</div></div>`);
   const dir=key==='home'?'dist':`dist/${key}`;mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/index.html`,html);
 }
