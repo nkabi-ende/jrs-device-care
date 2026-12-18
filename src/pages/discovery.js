@@ -2,14 +2,14 @@ import { siteOrigin } from "../lib/pageHead.js";
 
 const slug = "blog/iphone-duo-review";
 const headline = "iPhone Duo review: would you open it often enough?";
-const summary = "Three reviewers tested Apple’s foldable iPhone. Brandon Gabinde weighs up split-screen work, camera compromises and repair costs for South African buyers.";
+const summary = "Three reviewers tested Apple’s foldable iPhone. Brandon TJ Nkabinde weighs up split-screen work, camera compromises and repair costs for South African buyers.";
 const sources = [
   ["Julian Chokkattu", "WIRED", "https://www.wired.com/review/apple-iphone-duo/"],
   ["Mark Spoonauer", "Tom’s Guide", "https://www.tomsguide.com/phones/iphones/apple-iphone-duo-review"],
   ["Lance Ulanoff", "TechRadar", "https://www.techradar.com/phones/iphone/apple-iphone-duo-review"],
 ];
 const cover = '<img src="/share/duo.jpg" width="1200" height="630" alt="Concept illustration of a foldable phone with an amber wave across the inner display">';
-const byline = '<p class="eyebrow">Brandon Gabinde · <time datetime="2026-12-18">18 December 2026</time></p>';
+const byline = '<p class="eyebrow">Brandon TJ Nkabinde · <time datetime="2026-12-18">18 December 2026</time></p>';
 const article = `<article>
 <a href="/blog/">← JRs Device Care blog</a>
 <h1>${headline}</h1>${byline}${cover}
@@ -56,7 +56,7 @@ export function discoverySchema(key) {
   const publisher = {"@type":"Organization",name:"JRs Device Care",url:siteOrigin+"/"};
   if (key === slug) return {"@context":"https://schema.org","@type":"BlogPosting",headline,
     description:summary,mainEntityOfPage:url,image:siteOrigin+"/share/duo.jpg",datePublished:"2026-12-18",
-    author:{"@type":"Person",name:"Brandon Gabinde"},publisher,citation:sources.map(s=>s[2]),inLanguage:"en-ZA"};
+    author:{"@type":"Person",name:"Brandon TJ Nkabinde"},publisher,citation:sources.map(s=>s[2]),inLanguage:"en-ZA"};
   if (key === "blog") return {"@context":"https://schema.org","@type":"Blog",url,name:"JRs Device Care blog",publisher,blogPost:{"@id":siteOrigin+"/"+slug+"/"}};
   if (services[key] || key === "repairs") return {"@context":"https://schema.org","@type":"Service",url,
     serviceType:services[key]?.name || "Phone and iPhone repairs",areaServed:["Newlands West","Durban"],
