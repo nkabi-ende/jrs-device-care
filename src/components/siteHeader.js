@@ -6,13 +6,14 @@ const destinations = [
   ["/corporate", "For business"],
   ["/cctv", "CCTV"],
   ["/franchise", "For entrepreneurs"],
+  ["/blog", "Blog"],
   ["/contact", "Contact"],
 ];
 
 export function renderSiteHeader(path, { bookingHref = "/contact/?enquiry=repair", opensEnquiry = false } = {}) {
   const currentPath = path.replace(/\/$/, "") || "/";
   const link = ([href, label]) => {
-    const active = currentPath === href || (href === "/shop" && currentPath.startsWith("/shop/"));
+    const active = currentPath === href || (href === "/blog" && currentPath.startsWith("/blog/")) || (href === "/shop" && currentPath.startsWith("/shop/"));
     return `<a href="${href}/"${active ? ' aria-current="page"' : ""}>${label}</a>`;
   };
   const links = destinations.map(link).join("");

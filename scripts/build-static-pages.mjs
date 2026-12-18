@@ -1,3 +1,4 @@
+import { discoveryPages, discoverySchema } from "../src/pages/discovery.js";
 import { iphonePages, iphoneSchema } from "../src/pages/iphone.js";
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { academyCourseSchema, renderAcademyCourses, renderAcademyIntakes } from '../src/pages/academyCourses.js';
@@ -12,6 +13,7 @@ const readText = path => readFileSync(path, 'utf8');
 const readJson = path => JSON.parse(readText(path));
 const pages = readJson('src/pages/landingPages.json');
 Object.assign(pages, iphonePages(pages));
+Object.assign(pages, discoveryPages(pages));
 pages.home.html = pages.home.html.replace('<!-- home-hero -->', readText('src/pages/homeHero.html'));
 pages.academy.html = pages.academy.html.replace('<!-- academy-courses -->', renderAcademyCourses()).replace('<!-- academy-intakes -->', renderAcademyIntakes());
 pages.corporate.html = pages.corporate.html.replace('<!-- business-industries -->', readText('src/pages/businessIndustries.html'));
@@ -40,6 +42,8 @@ function getPageSchema(key, page, path) {
     about: { '@id': origin + '/#business' },
   };
   if (key === 'iphone-repair-prices') return { '@context': 'https://schema.org', '@graph': [webPage, iphoneSchema] };
+  const discovery = discoverySchema(key);
+  if (discovery) return discovery;
   if (key === 'academy') return { '@context': 'https://schema.org', '@graph': [webPage, ...academyCourseSchema()['@graph']] };
   if (key === 'cctv') return { '@context': 'https://schema.org', '@graph': [webPage, cctvSchema(origin)] };
   if (key !== 'franchise') return { '@context': 'https://schema.org', ...webPage };

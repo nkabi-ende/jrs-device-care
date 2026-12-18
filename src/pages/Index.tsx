@@ -1,3 +1,4 @@
+import { discoveryPages, discoverySchema } from "./discovery.js";
 import { iphonePages, iphoneSchema } from "./iphone.js";
 import { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
@@ -26,6 +27,7 @@ const pages = {
   cctv: { ...cctvMeta, html: renderCctvPage(siteChrome, cctvCss, cctvHtml) },
   ...landingPages,
   ...iphonePages(landingPages),
+  ...discoveryPages({...landingPages, ...iphonePages(landingPages)}),
   home: { ...landingPages.home, html: landingPages.home.html.replace("<!-- home-hero -->", homeHero) },
   academy: { ...landingPages.academy, html: landingPages.academy.html.replace("<!-- academy-courses -->", renderAcademyCourses()).replace("<!-- academy-intakes -->", renderAcademyIntakes()) },
   corporate: { ...landingPages.corporate, html: landingPages.corporate.html.replace("<!-- business-industries -->", businessIndustries) },
@@ -63,6 +65,7 @@ export default function Index({ page = "home" }: { page?: PageName }) {
   }, [page]);
   return <>
     <Helmet {...getPageHead(content, path)}>
+      {discoverySchema(page) && <script type="application/ld+json">{JSON.stringify(discoverySchema(page))}</script>}
       {page === "iphone-repair-prices" && <script type="application/ld+json">{JSON.stringify(iphoneSchema)}</script>}
       {page === "cctv" && <script type="application/ld+json">{JSON.stringify(cctvSchema("https://jrsdevicecare.co.za"))}</script>}
       {page === "academy" && <script type="application/ld+json">{JSON.stringify(academyCourseSchema())}</script>}
