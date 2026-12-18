@@ -63,11 +63,11 @@ export function iphonePages(pages) {
 <p><strong>Genuine Apple</strong> parts are quoted by model and availability. Ask us to confirm part origin, calibration and expected feature support before you approve the repair.</p>
 <a href="/pricing/">All device repair prices ↗</a></div></section></div></main>`;
   return {
-    pricing:linked(pages.pricing), repairs:linked(pages.repairs),
+    pricing:{...linked(pages.pricing),description:"What will your phone repair cost? Compare screen, battery and charging repair prices in Durban, then request a quote for your model."}, repairs:linked(pages.repairs),
     "iphone-repair-prices":{
       title:"iPhone Repair Prices in Durban | Batteries & Screens | JRs Device Care",
-      description:"Compare fitted iPhone battery and screen prices in Newlands West, Durban. Request a premium compatible or genuine Apple parts quote by email or WhatsApp.",
-      image:"/share/iphone.jpg", imageAlt:"Graphite iPhone at a repair bench",
+      description:"Compare iPhone battery and screen prices including fitting in Newlands West, Durban. Get a quote for premium compatible or genuine Apple parts.",
+      image:"/share/iphone-prices-v1.jpg", imageAlt:"JRs Device Care — iPhone battery and screen repair prices in Durban",
       html:pages.pricing.html.replace(/<main>[\s\S]*?<\/main>/,main)
     }
   };

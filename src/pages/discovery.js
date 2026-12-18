@@ -2,7 +2,7 @@ import { siteOrigin } from "../lib/pageHead.js";
 
 const slug = "blog/iphone-duo-review";
 const headline = "iPhone Duo review: would you open it often enough?";
-const summary = "Three reviewers tested Apple’s foldable iPhone. Brandon TJ Nkabinde weighs up split-screen work, camera compromises and repair costs for South African buyers.";
+const summary = "Is the iPhone Duo worth it? Brandon TJ Nkabinde compares three hands-on reviews and explains what South African buyers should ask about repairs.";
 const sources = [
   ["Julian Chokkattu", "WIRED", "https://www.wired.com/review/apple-iphone-duo/"],
   ["Mark Spoonauer", "Tom’s Guide", "https://www.tomsguide.com/phones/iphones/apple-iphone-duo-review"],
@@ -33,6 +33,7 @@ const article = `<article>
 
 const services = {
   "laptop-repairs-durban": {
+    card:"laptop", description:"Laptop won’t charge, screen gone blank or keys sticking? Get a model-specific repair quote from JRs Device Care in Newlands West, Durban.",
     name:"Laptop repairs", image:"/service-media/business-device-support.jpg",
     intro:"A laptop that only runs on its charger needs a different assessment from one that powers on with a blank screen. Tell our Newlands West team what happens when you press the power button.",
     questions:[
@@ -42,6 +43,7 @@ const services = {
     ], topic:"Laptop repair"
   },
   "electronics-repairs-durban": {
+    card:"electronics", description:"Tablet screen cracked or console losing power? Send your model and symptoms to JRs Device Care in Newlands West, Durban to check repair options.",
     name:"Tablet and electronics repairs", image:"/service-media/academy-bench-practice.webp",
     intro:"Have a tablet, console or other electronic device that needs attention? Send the model and symptoms to our Newlands West workshop so we can confirm whether we service it before you travel.",
     questions:[
@@ -74,7 +76,7 @@ export function discoveryPages(pages) {
 .journal .eyebrow{font-size:13px}
 </style>${body}</main>`);
   const extra = Object.fromEntries(Object.entries(services).map(([key,s])=>[key,{
-    title:s.name+" in Newlands West, Durban | JRs Device Care",description:s.intro,image:s.image,imageAlt:s.name,
+    title:s.name+" in Newlands West, Durban | JRs Device Care",description:s.description,image:`/share/${s.card}-v1.jpg`,imageAlt:`JRs Device Care — ${s.name} in Newlands West, Durban`,
     html:render(`<a href="/repairs/">← All repairs</a><h1>${s.name} in Newlands West, Durban</h1><p>${s.intro}</p>
     <button class="btn lime" data-enquire="${s.topic}">Request a repair quote ↗</button>
     <img src="${s.image}" alt="">
@@ -83,15 +85,15 @@ export function discoveryPages(pages) {
     <button class="btn lime" data-enquire="${s.topic}">Start my enquiry ↗</button>`)
   }]));
   return {...extra,
-    repairs:{...pages.repairs,title:"Phone & iPhone Repairs in Newlands West, Durban | JRs Device Care",
+    repairs:{...pages.repairs,description:"Cracked screen, weak battery or charging fault? Get a phone or iPhone repair quote from JRs Device Care in Newlands West, Durban.",title:"Phone & iPhone Repairs in Newlands West, Durban | JRs Device Care",
       html:pages.repairs.html.replace("Keep the device.<br>Lose the problem.","Phone &amp; iPhone repairs<br>in Newlands West, Durban")
       .replace("<h3>Laptops</h3>",'<h3><a href="/laptop-repairs-durban/">Laptop repairs ↗</a></h3>')
       .replace("<h3>Electronics</h3>",'<h3><a href="/electronics-repairs-durban/">Electronics repairs ↗</a></h3>')
       .replace("<h3>Tablets</h3>",'<h3><a href="/electronics-repairs-durban/">Tablet repairs ↗</a></h3>')},
-    blog:{title:"Device reviews & repair advice | JRs Device Care blog",description:"Independent buying advice and repair perspectives from JRs Device Care in Newlands West, Durban.",
-      image:"/iphone-battery.webp",imageAlt:"Battery and phone on a workbench",
+    blog:{title:"Device reviews & repair advice | JRs Device Care blog",description:"Repair or upgrade? Read device reviews, practical repair tips and buying advice for South Africans from the JRs Device Care team in Durban.",
+      image:"/share/blog-v1.jpg",imageAlt:"JRs Device Care — Device reviews and repair tips",
       html:render(`<div class="eyebrow">JRs Device Care / Durban</div><h1>Device reviews &amp; repair advice</h1>
       <a href="/${slug}/">${cover}<h2>${headline}</h2></a>${byline}<p>${summary}</p><a class="btn lime" href="/${slug}/">Read the review ↗</a>`)},
-    "blog/iphone-duo-review":{title:headline+" | JRs Device Care",description:summary,image:"/share/duo.jpg",imageAlt:"Foldable phone illustration",html:render(article)}
+    "blog/iphone-duo-review":{title:headline+" | JRs Device Care",description:summary,image:"/share/duo-review-v1.jpg",imageAlt:"JRs Device Care — iPhone Duo review by Brandon TJ Nkabinde",html:render(article)}
   };
 }

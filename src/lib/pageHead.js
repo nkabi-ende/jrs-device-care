@@ -1,6 +1,6 @@
 export const siteOrigin = "https://jrsdevicecare.co.za";
 
-export function getPageHead(page, path, type = "website") {
+export function getPageHead(page, path, type = path.startsWith("/blog/") && path !== "/blog/" ? "article" : "website") {
   const url = siteOrigin + path;
   const image = new URL(page.image, siteOrigin).href;
   const brandedCard = page.image.startsWith("/share/") || page.image === "/service-media/cctv-share.png";
