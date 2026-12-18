@@ -28,6 +28,16 @@ function renderDetails(topic, preferredCourse){
  html=field('device','Device type',['Cellphone','Tablet','Laptop','Desktop','Gaming console','Other electronics'])+field('brand','Brand','e.g. Apple, Samsung, HP')+field('model','Model','e.g. iPhone 13, or “not sure”')+field('fault','Main problem',['Cracked screen / display','Battery / charging','Not powering on','Liquid damage','Software / performance','Keyboard / buttons','Other / not sure'])+field('power','Does it switch on?',['Yes','Sometimes','No','Not sure'])+field('urgency','How soon do you need help?',['As soon as possible','This week','Flexible'])+field('handover','Preferred handover',['Drop off in Newlands West','Ask about collection / courier','Need advice']);hint='Final pricing follows assessment. Please do not include passwords, PINs or account credentials.';
  }else{html=field('general','What can we help with?','Briefly describe your enquiry');hint='Share a little context and our team will help with the next step.';}
  details.innerHTML='<legend style="font-weight:700">A few details to help us help you</legend><p class="small">'+hint+'</p>'+html;
+ if(topic.startsWith("iPhone ")){
+   details.querySelector("#device").value="Cellphone";
+   details.querySelector("#brand").value="Apple";
+   if(topic.includes("13 Pro Max")){
+     details.querySelector("#model").value="iPhone 13 Pro Max";
+     details.querySelector("#fault").value="Battery / charging";
+   }else{
+     details.insertAdjacentHTML("beforeend",field("part","Part preference",["Premium compatible","Genuine Apple","Compare both","Need advice"]));
+   }
+ }
  const selectedCourse = courses.find(course => course.id === preferredCourse);
  if (selectedCourse) {
    details.querySelector('#courseLevel').value = selectedCourse.name + ' — ' + formatFee(selectedCourse.fee);

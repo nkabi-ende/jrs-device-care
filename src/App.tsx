@@ -20,6 +20,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Index />} />
       <Route path="/repairs" element={<Index page="repairs" />} />
       <Route path="/pricing" element={<Index page="pricing" />} />
+      <Route path="/iphone-repair-prices" element={<Index page="iphone-repair-prices" />} />
       <Route path="/academy" element={<Index page="academy" />} />
       <Route path="/corporate" element={<Index page="corporate" />} />
       <Route path="/cctv" element={<Index page="cctv" />} />
