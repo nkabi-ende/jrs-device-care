@@ -194,3 +194,52 @@
   .jrs-home .site-header__mobile { margin-left: auto; }
   .jrs-home .site-header__panel-booking { display: flex; margin-top: 6px; }
 }
+
+/* Crawlable, clearly labelled shortcuts to the individual JRs divisions. */
+.jrs-home .home-section-directory {
+  display: block;
+  color: #0c203c;
+  margin: 8px 0 clamp(24px, 4vw, 44px);
+  padding: 20px 0;
+  width: 100%;
+  border-top: 1px solid #c6cace;
+  border-bottom: 1px solid #c6cace;
+}
+.jrs-home .home-section-directory h2 {
+  margin: 0 0 12px;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.jrs-home .home-section-directory ul {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.jrs-home .home-section-directory li { margin: 0; min-width: 0; }
+.jrs-home .home-section-directory a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #d4d1c7;
+  background: #f9f6ee;
+  border-radius: 4px;
+  color: #0c203c;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.jrs-home .home-section-directory a:hover { background: #f2e4bd; border-color: #c9a445; }
+.jrs-home .home-section-directory a:focus-visible { outline: 2px solid #8a5900; outline-offset: 2px; }
+.jrs-home .home-section-directory a span { color: #886000; flex-shrink: 0; }
+@media(max-width: 770px) {
+  .jrs-home .home-section-directory ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .jrs-home .home-section-directory a { font-size: 13px; padding-inline: 10px; }
+}

@@ -1,14 +1,6 @@
-const destinations = [
-  ["/repairs", "Repairs"],
-  ["/pricing", "Pricing"],
-  ["/shop", "Shop devices"],
-  ["/academy", "Academy"],
-  ["/corporate", "For business"],
-  ["/cctv", "CCTV"],
-  ["/franchise", "For entrepreneurs"],
-  ["/blog", "Blog"],
-  ["/contact", "Contact"],
-];
+import { siteSections, renderSectionNavigation } from "../lib/siteSections.js";
+
+const destinations = siteSections.map(({path,menu}) => [path.slice(0,-1), menu]);
 
 export function renderSiteHeader(path, { bookingHref = "/contact/?enquiry=repair", opensEnquiry = false } = {}) {
   const currentPath = path.replace(/\/$/, "") || "/";
@@ -46,7 +38,7 @@ export function renderSiteHeader(path, { bookingHref = "/contact/?enquiry=repair
 }
 
 export function renderLandingHeader(html, path) {
-  return html.replace("<!-- site-header -->", renderSiteHeader(path, { opensEnquiry: true }));
+  return renderSectionNavigation(html.replace("<!-- site-header -->", renderSiteHeader(path, { opensEnquiry: true })), path);
 }
 
 export function initializeSiteMenu(root) {

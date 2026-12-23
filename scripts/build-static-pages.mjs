@@ -34,7 +34,7 @@ function getPageSchema(key, page, path) {
   const webPage = {
     '@type': 'WebPage',
     '@id': url + '#page',
-    name: page.title,
+    name: getPageHead(page, path).title,
     description: page.description,
     url,
     inLanguage: 'en-ZA',

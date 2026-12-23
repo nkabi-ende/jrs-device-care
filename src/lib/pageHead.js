@@ -1,7 +1,10 @@
+import { sectionTitle } from "./siteSections.js";
+
 export const siteOrigin = "https://jrsdevicecare.co.za";
 
 export function getPageHead(page, path, type = path.startsWith("/blog/") && path !== "/blog/" ? "article" : "website") {
   const url = siteOrigin + path;
+  const title = sectionTitle(path, page.title);
   const image = new URL(page.image, siteOrigin).href;
   const brandedCard = page.image.startsWith("/share/") || page.image === "/service-media/cctv-share.png";
   const properties = {
@@ -9,7 +12,7 @@ export function getPageHead(page, path, type = path.startsWith("/blog/") && path
     "og:site_name": "JRs Device Care",
     "og:locale": "en_ZA",
     "og:url": url,
-    "og:title": page.title,
+    "og:title": title,
     "og:description": page.description,
     "og:image": image,
     ...(brandedCard && {
@@ -22,13 +25,13 @@ export function getPageHead(page, path, type = path.startsWith("/blog/") && path
   const names = {
     description: page.description,
     "twitter:card": "summary_large_image",
-    "twitter:title": page.title,
+    "twitter:title": title,
     "twitter:description": page.description,
     "twitter:image": image,
     "twitter:image:alt": page.imageAlt,
   };
   return {
-    title: page.title,
+    title,
     link: [{ rel: "canonical", href: url }],
     meta: [
       ...Object.entries(properties).map(([property, content]) => ({ property, content })),
