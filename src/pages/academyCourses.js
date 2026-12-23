@@ -1,3 +1,4 @@
+import { academy, publisher, breadcrumb } from "../lib/editorialSchema.js";
 import { siteOrigin } from "../lib/pageHead.js";
 
 export const academyIntakes = ["December 2026", "January 2027", "February 2027"];
@@ -74,12 +75,13 @@ export function academyCourseSchema() {
   const base = siteOrigin + "/academy/";
   return {
     "@context": "https://schema.org",
-    "@graph": courses.map(course => ({
+    "@graph": [publisher, academy, breadcrumb("/academy/","Academy"), ...courses.map(course => ({
       "@type": "Course", "@id": base + "#" + course.id, url: base + "#" + course.id,
       name: "JRs Device Care Technician — " + course.name, description: course.description,
-      provider: { "@type": "Organization", name: "JRs Device Care", url: siteOrigin },
+      provider: { "@id": academy["@id"] },
+      hasCourseInstance: {"@type":"CourseInstance",courseMode:["online","onsite"],courseWorkload: "P"+({beginner:2,intermediate:4,advanced:6}[course.id])+"W",location:{"@type":"Place",name:"Durban, KwaZulu-Natal"}},
       offers: { "@type": "Offer", category: "Paid", price: course.fee, priceCurrency: "ZAR", url: base + "#" + course.id },
-    })),
+    }))],
   };
 }
 

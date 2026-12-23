@@ -17,6 +17,8 @@ const AppRoutes = () => {
   useCartSync();
   return (
     <Routes>
+      <Route path="/blog/practical-skills-youth-employment-south-africa" element={<Index page="blog/practical-skills-youth-employment-south-africa" />} />
+      <Route path="/authors/brandon-tj-nkabinde" element={<Index page="authors/brandon-tj-nkabinde" />} />
       <Route path="/blog" element={<Index page="blog" />} />
       <Route path="/blog/iphone-duo-review" element={<Index page="blog/iphone-duo-review" />} />
       <Route path="/laptop-repairs-durban" element={<Index page="laptop-repairs-durban" />} />

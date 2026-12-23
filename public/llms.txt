@@ -41,3 +41,8 @@ Corporate: enquiries@jrsdevicecare.co.za
 Sales: enquiries@jrsdevicecare.co.za
 
 Repair prices are guides, subject to current model-specific quotation.
+
+## Editorial
+
+- https://jrsdevicecare.co.za/blog/practical-skills-youth-employment-south-africa/ — Beyond the Classroom: practical skills and youth employment, by Brandon TJ Nkabinde.
+- https://jrsdevicecare.co.za/authors/brandon-tj-nkabinde/ — Author profile, product architecture, AI development and life insurance operations.
