@@ -1,3 +1,4 @@
+import { editorialLink } from "../pages/editorial.js";
 // Canonical public sections. Use the same concise labels in navigation and
 // the homepage directory so visitors (and crawlers) can identify each division.
 export const siteSections = [
@@ -61,5 +62,6 @@ export function renderSectionNavigation(html, path) {
       html = html.replace('See what matters.<br><em>Secure what’s yours.</em>', 'CCTV installation.<br><em>Secure what’s yours.</em>');
       break;
   }
+  if (["/academy/","/corporate/","/franchise/"].includes(canonicalSection(path))) html = html.replace("</main>", editorialLink + "</main>");
   return html.replace(/<footer\b[\s\S]*?<\/footer>/, footer => renderSectionFooter(footer));
 }

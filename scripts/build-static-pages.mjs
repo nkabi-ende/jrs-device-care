@@ -70,11 +70,11 @@ if (new Set(imagePaths).size !== routes.length) throw new Error('Each main page 
 for (const path of imagePaths) readFileSync('dist' + path);
 for (const [key,p] of routes) {
   const path = key === 'home' ? '/' : `/${key}/`;
-  let html=shell.replace(/<title>[\s\S]*?<\/title>/g,'').replace(/<meta\b[^>]*(?:name|property)=["'](?:description|og:[^"']*|twitter:[^"']*)["'][^>]*>/g,'').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/g,'').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
+  let html=shell.replace(/<title>[\s\S]*?<\/title>/g,'').replace(/<meta\b[^>]*(?:name|property)=["'](?:description|og:[^"']*|twitter:[^"']*|article:[^"']*)["'][^>]*>/g,'').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/g,'').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
   const tags = renderPageHead(getPageHead(p, path), getPageSchema(key, p, path));
   html = html.replace('</head>', () => tags + '</head>');
   const head = html.split('</head>')[0];
-  const metadataKeys = [...head.matchAll(/<meta\b[^>]*(?:name|property)=["'](description|og:[^"']*|twitter:[^"']*)["'][^>]*>/gi)].map(match => match[1].toLowerCase());
+  const metadataKeys = [...head.matchAll(/<meta\b[^>]*(?:name|property)=["'](description|og:[^"']*|twitter:[^"']*|article:[^"']*)["'][^>]*>/gi)].map(match => match[1].toLowerCase());
   const expectedKeys = getPageHead(p, path).meta.map(tag => tag.property || tag.name);
   if (metadataKeys.length !== expectedKeys.length || expectedKeys.some(key => metadataKeys.filter(value => value === key).length !== 1)) {
     throw new Error(`Missing or duplicate social metadata for ${path}`);
@@ -85,6 +85,11 @@ for (const [key,p] of routes) {
   if(p.html)html=html.replace('<div id="root"></div>',`<div id="root"><div class="jrs-home">${renderLandingHeader(p.html, path)}</div></div>`);
   const dir=key==='home'?'dist':`dist/${key}`;mkdirSync(dir,{recursive:true});writeFileSync(`${dir}/index.html`,html);
 }
+const original = readText('public/sitemap.xml');
+const updatedDates = new Map([...routes].filter(([,p])=>p.dateModified).map(([key,p])=>[origin+"/"+key+"/",p.dateModified]));
+updatedDates.set(origin+"/blog/","2026-12-23");
+const dates = new Map([...original.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?\s*<\/url>/g)].map(m=>[m[1],m[2]]));
+writeFileSync("dist/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+routes.map(([key])=>{const u=origin+(key==="home"?"/":"/"+key+"/");const d=updatedDates.get(u)||dates.get(u);return "  <url><loc>"+u+"</loc>"+(d?"<lastmod>"+d+"</lastmod>":"")+"</url>";}).join("\n")+"\n</urlset>\n");
 const sitemapUrls = [...readText('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const canonicalUrls = routes.map(([key]) => origin + (key === 'home' ? '/' : `/${key}/`));
 if (new Set(sitemapUrls).size !== canonicalUrls.length || sitemapUrls.length !== canonicalUrls.length ||

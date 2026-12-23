@@ -1,3 +1,5 @@
+import { author, authorSlug, articleSlug, authorPath, feature, featureCard, renderFeature, renderAuthor, byline as authorByline } from "./editorial.js";
+import { editorialSchema } from "../lib/editorialSchema.js";
 import { siteOrigin } from "../lib/pageHead.js";
 
 const slug = "blog/iphone-duo-review";
@@ -9,7 +11,7 @@ const sources = [
   ["Lance Ulanoff", "TechRadar", "https://www.techradar.com/phones/iphone/apple-iphone-duo-review"],
 ];
 const cover = '<img src="/share/duo.jpg" width="1200" height="630" alt="Concept illustration of a foldable phone with an amber wave across the inner display">';
-const byline = '<p class="eyebrow">Brandon TJ Nkabinde · <time datetime="2026-12-18">18 December 2026</time></p>';
+const byline = authorByline('2026-12-18');
 const article = `<article>
 <a href="/blog/">← JRs Device Care blog</a>
 <h1>${headline}</h1>${byline}${cover}
@@ -56,10 +58,8 @@ const services = {
 export function discoverySchema(key) {
   const url = siteOrigin + "/" + key + "/";
   const publisher = {"@type":"Organization",name:"JRs Device Care",url:siteOrigin+"/"};
-  if (key === slug) return {"@context":"https://schema.org","@type":"BlogPosting",headline,
-    description:summary,mainEntityOfPage:url,image:siteOrigin+"/share/duo.jpg",datePublished:"2026-12-18",
-    author:{"@type":"Person",name:"Brandon TJ Nkabinde"},publisher,citation:sources.map(s=>s[2]),inLanguage:"en-ZA"};
-  if (key === "blog") return {"@context":"https://schema.org","@type":"Blog",url,name:"JRs Device Care blog",publisher,blogPost:{"@id":siteOrigin+"/"+slug+"/"}};
+  const editorial = editorialSchema(key, {headline,description:summary,image:"/share/duo-review-v1.jpg",datePublished:"2026-12-18",dateModified:"2026-12-23",category:"Device reviews",keywords:["iPhone review","device repair"],wordCount:article.replace(/<[^>]+>/g," ").trim().split(/\s+/).length,citations:sources.map(s=>s[2])});
+  if (editorial) return editorial;
   if (services[key] || key === "repairs") return {"@context":"https://schema.org","@type":"Service",url,
     serviceType:services[key]?.name || "Phone and iPhone repairs",areaServed:["Newlands West","Durban"],
     provider:{"@type":"LocalBusiness","@id":siteOrigin+"/#business",name:publisher.name,telephone:"+27716865256",url:publisher.url}};
@@ -73,7 +73,14 @@ export function discoveryPages(pages) {
 .journal p,.journal li{font-size:clamp(17px,2vw,20px);margin:16px 0;line-height:1.65}
 .journal a:not(.btn){text-decoration:underline;text-underline-offset:4px}
 .journal img{width:100%;height:auto;border-radius:22px;margin:14px 0}
-.journal .eyebrow{font-size:13px}
+.journal .eyebrow{font-size:13px;flex-wrap:wrap}
+.journal p,.journal li{color:#343a32}
+.journal nav,.editorial-share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.journal figure{margin:0}.journal figcaption{font-size:13px;color:#535b50}
+.editorial-share button,.editorial-share a{border:1px solid #a6ae9c;background:transparent;border-radius:5px;padding:10px;font-size:14px;text-decoration:none!important}
+.editorial-cta,.editorial-card{padding:clamp(16px,4vw,32px);border:1px solid #c8cfbd;border-radius:14px;background:#e9eddf;margin:30px 0}
+.journal ul{padding-left:25px}.journal{overflow-wrap:anywhere}.journal [hidden]{display:none}
+.journal a:focus-visible,.journal button:focus-visible{outline:3px solid #657d12;outline-offset:3px}
 </style>${body}</main>`);
   const extra = Object.fromEntries(Object.entries(services).map(([key,s])=>[key,{
     title:s.name+" in Newlands West, Durban | JRs Device Care",description:s.description,image:`/share/${s.card}-v1.jpg`,imageAlt:`JRs Device Care — ${s.name} in Newlands West, Durban`,
@@ -90,10 +97,12 @@ export function discoveryPages(pages) {
       .replace("<h3>Laptops</h3>",'<h3><a href="/laptop-repairs-durban/">Laptop repairs ↗</a></h3>')
       .replace("<h3>Electronics</h3>",'<h3><a href="/electronics-repairs-durban/">Electronics repairs ↗</a></h3>')
       .replace("<h3>Tablets</h3>",'<h3><a href="/electronics-repairs-durban/">Tablet repairs ↗</a></h3>')},
-    blog:{title:"Device reviews & repair advice | JRs Device Care blog",description:"Repair or upgrade? Read device reviews, practical repair tips and buying advice for South Africans from the JRs Device Care team in Durban.",
+    blog:{title:"Technology, education & device reviews | JR’s Device Care blog",description:"Repair or upgrade? Read device reviews, practical repair tips and buying advice for South Africans from the JRs Device Care team in Durban.",
       image:"/share/blog-v1.jpg",imageAlt:"JRs Device Care — Device reviews and repair tips",
-      html:render(`<div class="eyebrow">JRs Device Care / Durban</div><h1>Device reviews &amp; repair advice</h1>
+      html:render(`<div class="eyebrow">JRs Device Care / Durban</div><h1>Technology, education &amp; device reviews</h1>${featureCard}
       <a href="/${slug}/">${cover}<h2>${headline}</h2></a>${byline}<p>${summary}</p><a class="btn lime" href="/${slug}/">Read the review ↗</a>`)},
-    "blog/iphone-duo-review":{title:headline+" | JRs Device Care",description:summary,image:"/share/duo-review-v1.jpg",imageAlt:"JRs Device Care — iPhone Duo review by Brandon TJ Nkabinde",html:render(article)}
+    [articleSlug]:{...feature,html:render(renderFeature()),authorPath},
+    [authorSlug]:{title:author.name+" | Technology Entrepreneur & AI Developer",description:author.bio[0],image:"/share/brandon-author.jpg",imageAlt:"Brandon TJ Nkabinde — JR’s Device Care author profile",dateModified:author.modified,html:render(renderAuthor())},
+    "blog/iphone-duo-review":{datePublished:"2026-12-18",dateModified:"2026-12-23",category:"Device reviews",authorPath,title:headline+" | JRs Device Care",description:summary,image:"/share/duo-review-v1.jpg",imageAlt:"JRs Device Care — iPhone Duo review by Brandon TJ Nkabinde",html:render(article.replace("</article>", `<h2>Related insight</h2><p><a href="/${articleSlug}/">${feature.headline}</a></p></article>`))}
   };
 }

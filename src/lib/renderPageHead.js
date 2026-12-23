@@ -11,7 +11,7 @@ export function renderPageHead({ title, link, meta }, schema) {
     }),
   ];
   if (schema) {
-    tags.push(`<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`);
+    tags.push(`<script data-rh="true" type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`);
   }
   return "<!-- jrs-page-head -->" + tags.join("\n") + "<!-- /jrs-page-head -->";
 }

@@ -1,3 +1,4 @@
+import { initializeEditorial } from "./editorial.js";
 import { discoveryPages, discoverySchema } from "./discovery.js";
 import { iphonePages, iphoneSchema } from "./iphone.js";
 import { useEffect, useRef } from "react";
@@ -36,7 +37,7 @@ const pages = {
     html: renderFranchisePage(siteChrome, franchiseCss, franchiseHtml),
   },
 };
-type PageName = keyof typeof pages;
+type PageName = Extract<keyof typeof pages, string>;
 export default function Index({ page = "home" }: { page?: PageName }) {
   const content = pages[page];
   const path = page === "home" ? "/" : `/${page}/`;
@@ -52,6 +53,7 @@ export default function Index({ page = "home" }: { page?: PageName }) {
     if (franchiseForm) franchiseForm.hidden = false;
     const disposeCctv = page === "cctv" ? initializeCctv(root.current) : undefined;
     const disposeProspectus = page === "academy" ? initializeProspectus() : undefined;
+    const disposeEditorial = initializeEditorial(root.current, page);
     const disposeMenu = initializeSiteMenu(root.current);
     const disposeSlideshow = page === "corporate" ? initializeIndustrySlideshow(root.current) : undefined;
     return () => {
@@ -60,6 +62,7 @@ export default function Index({ page = "home" }: { page?: PageName }) {
       disposeCctv?.();
       disposeProspectus?.();
       disposeMenu?.();
+      disposeEditorial?.();
       disposeSlideshow?.();
     };
   }, [page]);
