@@ -48,16 +48,16 @@ export function renderAcademyCourses() {
     <div class="course-heading"><div><p class="academy-kicker">Courses and fees</p>
     <h2 id="levels-title">Choose your repair course.</h2>
     <p>Every level includes a take-home kit, a Technician Playbook, supervised practice and a repair portfolio. Higher tiers include the earlier stages.</p></div>
-    <button class="btn outline" type="button" data-prospectus>Get the prospectus</button></div>
+    <button class="btn outline" type="button" data-prospectus>Download 16-page prospectus</button></div>
     <div class="course-grid">${cards}</div>
-    <dialog id="prospectus-dialog" aria-labelledby="prospectus-title"><button type="button" data-dismiss aria-label="Close prospectus form">×</button>
+    <dialog id="prospectus-dialog" aria-labelledby="prospectus-title"><button type="button" data-dismiss autofocus aria-label="Close prospectus form">×</button>
     <img src="/jrs-logo.jpeg" width="44" height="44" alt="JRs Device Care Academy">
-    <h2 id="prospectus-title">Get the Academy prospectus</h2><p>Compare courses, fees, starter kits and workshop commitments in one short guide.</p>
+    <h2 id="prospectus-title">Get the Academy prospectus</h2><p>Compare courses, fees, starter kits and workshop commitments in the full 16-page guide. Enter your details to download it and receive a copy by email.</p>
     <form><label>Full name<input required name="name" autocomplete="name" minlength="2" maxlength="150"></label>
     <label>Email address<input required name="email" type="email" autocomplete="email" maxlength="254"></label>
     <label>Phone number<input required name="phone" type="tel" autocomplete="tel" minlength="7" maxlength="32"></label>
-    <p class="small">JRs Academy saves your details so our team can follow up about the course.</p>
-    <button class="btn lime" type="submit">Download my prospectus</button><p role="status" aria-live="polite"></p></form></dialog>
+    <p class="small">We use your details to send the prospectus and follow up about the course.</p>
+    <button class="btn lime" type="submit">Download &amp; email my prospectus</button><p role="status" aria-live="polite"></p></form></dialog>
   </section>`;
 }
 
@@ -81,4 +81,14 @@ export function academyCourseSchema() {
       offers: { "@type": "Offer", category: "Paid", price: course.fee, priceCurrency: "ZAR", url: base + "#" + course.id },
     })),
   };
+}
+
+export function renderAcademyPage(html) {
+  return html
+    .replace('<!-- academy-courses -->', renderAcademyCourses())
+    .replace('<!-- academy-intakes -->', renderAcademyIntakes())
+    .replace('<a class="btn outline" href="#curriculum">Compare all courses</a>',
+      '<button class="btn outline" type="button" data-prospectus>Download 16-page prospectus</button>')
+    .replace('<a class="academy-hero__intakes" href="#intakes">', '<a class="academy-hero__intakes" href="#curriculum">Compare all courses</a> · <a class="academy-hero__intakes" href="#intakes">')
+    .replace('>Get the prospectus</button>', '>Download 16-page prospectus</button>');
 }

@@ -5,6 +5,7 @@ const options = [
   ["Repair my device", "/contact/?enquiry=repair"],
   ["CCTV installation enquiries", "/cctv/#cctv-quote"],
   ["Ask about the Academy", "/contact/?enquiry=academy"],
+  ["Download the Academy prospectus", "/academy/?prospectus=1"],
   ["Business device support", "/contact/?enquiry=business"],
   ["Shop pre-owned devices", "/contact/?enquiry=sales"],
   ["Franchise opportunities", "/franchise/#franchise-enquiry"],

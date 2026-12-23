@@ -5,7 +5,7 @@ import { Helmet } from "react-helmet-async";
 import { getPageHead } from "../lib/pageHead.js";
 import landingPages from "./landingPages.json";
 import homeHero from "./homeHero.html?raw";
-import { renderAcademyCourses, renderAcademyIntakes, academyCourseSchema } from "./academyCourses.js";
+import { renderAcademyPage, academyCourseSchema } from "./academyCourses.js";
 import businessIndustries from "./businessIndustries.html?raw";
 import siteChrome from "../components/siteChrome.json";
 import franchiseMeta from "./franchiseMeta.json";
@@ -29,7 +29,7 @@ const pages = {
   ...iphonePages(landingPages),
   ...discoveryPages({...landingPages, ...iphonePages(landingPages)}),
   home: { ...landingPages.home, html: landingPages.home.html.replace("<!-- home-hero -->", homeHero) },
-  academy: { ...landingPages.academy, html: landingPages.academy.html.replace("<!-- academy-courses -->", renderAcademyCourses()).replace("<!-- academy-intakes -->", renderAcademyIntakes()) },
+  academy: { ...landingPages.academy, html: renderAcademyPage(landingPages.academy.html) },
   corporate: { ...landingPages.corporate, html: landingPages.corporate.html.replace("<!-- business-industries -->", businessIndustries) },
   franchise: {
     ...franchiseMeta,

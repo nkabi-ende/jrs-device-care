@@ -420,3 +420,10 @@ html:has(.academy-page) { scroll-padding-top: 0; }
   .jrs-home .academy-page :is(.academy-actions, .academy-intakes__months) { display: grid; grid-template-columns: 1fr; }
   .jrs-home .academy-page :is(.academy-actions, .academy-intakes__months) .btn { width: 100%; }
 }
+
+.jrs-home #prospectus-dialog { box-sizing:border-box; width:min(calc(100vw - 28px),460px); padding:clamp(18px,5vw,30px); max-height:calc(100dvh - 28px); border-radius:12px; box-shadow:0 20px 70px #0c203c55; }
+.jrs-home #prospectus-title { font-size:clamp(1.6rem,5vw,2rem); letter-spacing:-.035em; line-height:1.15; }
+.jrs-home #prospectus-dialog [data-dismiss] { color:#0c203c; min-width:44px; min-height:44px; cursor:pointer; }
+.jrs-home #prospectus-dialog input { box-sizing:border-box; min-height:44px; }
+.jrs-home #prospectus-dialog [role=status] { margin:12px 0 0; line-height:1.5; font-size:.875rem; overflow-wrap:anywhere; }
+.jrs-home #prospectus-dialog [role=status] a { color:#0c203c; font-weight:700; text-decoration:underline; }
