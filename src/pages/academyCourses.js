@@ -1,15 +1,16 @@
 import { academy, publisher, breadcrumb } from "../lib/editorialSchema.js";
 import { siteOrigin } from "../lib/pageHead.js";
 
-export const academyIntakes = ["December 2026", "January 2027", "February 2027"];
+export const academyIntakes = ["January 2027", "February 2027"];
+export const beginnerSchedule = [{month:"January 2027", start:"2027-01-18", end:"2027-01-29", online:"18–22 January", practical:"25–29 January", deadline:"14 January", balance:"15 January"}, {month:"February 2027", start:"2027-02-15", end:"2027-02-26", online:"15–19 February", practical:"22–26 February", deadline:"11 February", balance:"12 February"}];
 
 export const courses = [
   {
-    id: "beginner", name: "Beginner", fee: 9990, scope: "2 weeks",
+    id: "beginner", name: "Beginner", fee: 13990, scope: "2 weeks",
     label: "Start here · Phones and tablets",
     description: "Learn the building blocks of electronics and practise common phone and tablet repairs.",
     highlights: ["Phone screens, batteries and basic fault finding", "One online week and five supervised workshop days"],
-    kit: "Precision tools, opening tools, an anti-static mat and starter supplies.",
+    kit: "Precision tools, opening tools, digital multimeter, anti-static work mat, ESD accessories, starter consumables and carry case. Proposed enhanced package; confirm contents before booking.",
   },
   {
     id: "intermediate", name: "Intermediate", fee: 15990, scope: "4 weeks total",
@@ -35,7 +36,7 @@ export function renderAcademyCourses() {
       <p class="course-label">${course.label}</p>
       <h3 id="${course.id}-title">${course.name}</h3>
       <p class="course-fee">${formatFee(course.fee)} <small>total fee</small></p>
-      <p class="course-scope">${course.scope}</p>
+      <p class="course-scope">${course.scope}</p>${course.id === "beginner" ? `<p><strong>${formatFee(course.fee / 2)} deposit</strong> · Remaining 50% due before training.</p>` : ""}
       <p class="course-description">${course.description}</p>
       <ul>${course.highlights.map(highlight => `<li>${highlight}</li>`).join("")}</ul>
       <div class="course-kit"><strong>Kit you keep</strong><p>${course.kit}</p></div>
@@ -64,10 +65,22 @@ export function renderAcademyCourses() {
 
 export function renderAcademyIntakes() {
   return `<section class="academy-intakes" id="intakes" aria-labelledby="intakes-title">
-    <div><p class="academy-kicker">Durban workshops</p><h2 id="intakes-title">Choose your intake.</h2>
-    <p>Enquire for your preferred month and course. We’ll confirm dates, venue and available places before you book.</p></div>
-    <div class="academy-intakes__months">${academyIntakes.map(month => `
-      <button class="btn outline" type="button" data-enquire="Academy training" data-course="beginner" data-intake="${month}">${month}</button>`).join("")}</div>
+    <div><p class="academy-kicker">Durban workshops · 2027</p><h2 id="intakes-title">Choose your intake.</h2>
+    <p>Two weeks. R13,990 tuition, with a R6,995 deposit after your application is accepted. Planned capacity: 25 students per cohort. Dates, venue and availability are confirmed before payment.</p></div>
+    <div class="academy-pathways__cards">${beginnerSchedule.map(c => `
+      <article><p class="academy-kicker">${c.month}</p><h3>${c.online.split("–")[0]}–${c.practical.split("–")[1]} 2027</h3>
+      <p>Online: ${c.online}<br>Practical: ${c.practical}<br>Apply by: ${c.deadline}<br>Balance due: ${c.balance}</p>
+      <button class="btn lime" type="button" data-enquire="Academy training" data-course="beginner" data-intake="${c.month}">Apply for ${c.month}</button></article>`).join("")}</div>
+    <p><a class="btn outline" href="https://wa.me/27716865256?text=Hi%20JRs%20Academy%2C%20I%20would%20like%20a%20free%20admissions%20consultation.">Request a free admissions consultation</a></p>
+  </section>
+  <section class="academy-pathways" aria-labelledby="starter-package-title">
+    <div><p class="academy-kicker">Learn · Repair · Build</p><h2 id="starter-package-title">More than a training course.</h2><p>Our enhanced Beginner package is designed to help you continue practising after the workshop. Confirm final inclusions with admissions before enrolling.</p></div>
+    <div class="academy-pathways__cards">
+      <article><h3>Technical starter equipment</h3><p>Personal precision tools, multimeter, work mat, ESD accessories, starter consumables and carry case.</p></article>
+      <article><h3>Academy welcome pack</h3><p>Proposed branded golf shirt, student ID, digital handbook and JRs-issued certificate on successful assessment.</p></article>
+      <article><h3>Technician business starter pack</h3><p>Repair intake, quotation and pricing templates, supplier directory and business launch guidance.</p></article>
+      <article><h3>Continue learning</h3><p>Proposed 90-day structured alumni support with monthly group Q&amp;A sessions.</p></article>
+    </div>
   </section>`;
 }
 
@@ -87,6 +100,11 @@ export function academyCourseSchema() {
 
 export function renderAcademyPage(html) {
   return html
+    .replaceAll("R9,990", "R13,990")
+    .replace("Take-home kit included", "R6,995 deposit · kit included")
+    .replace("December 2026 · January &amp; February 2027 intakes", "18–29 January · 15–26 February 2027")
+    .replace("At the listed fees, the upgrade from Beginner to Intermediate is R6,000 and Intermediate to Advanced is R7,000.", "Ask admissions for current upgrade pricing and terms.")
+    .replace("<option>December 2026</option>", "")
     .replace('<!-- academy-courses -->', renderAcademyCourses())
     .replace('<!-- academy-intakes -->', renderAcademyIntakes())
     .replace('<a class="btn outline" href="#curriculum">Compare all courses</a>',
