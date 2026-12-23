@@ -103,7 +103,7 @@ export function renderAcademyPage(html) {
     .replaceAll("R9,990", "R13,990")
     .replace("Take-home kit included", "R6,995 deposit · kit included")
     .replace("December 2026 · January &amp; February 2027 intakes", "18–29 January · 15–26 February 2027")
-    .replace("At the listed fees, the upgrade from Beginner to Intermediate is R6,000 and Intermediate to Advanced is R6,995.", "Ask admissions for current upgrade pricing and terms.")
+    .replace("At the listed fees, the upgrade from Beginner to Intermediate is R6,000 and Intermediate to Advanced is R7,000.", "Ask admissions for current upgrade pricing and terms.")
     .replace("<option>December 2026</option>", "")
     .replace('<!-- academy-courses -->', renderAcademyCourses())
     .replace('<!-- academy-intakes -->', renderAcademyIntakes())
