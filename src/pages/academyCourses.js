@@ -6,7 +6,7 @@ export const beginnerSchedule = [{month:"January 2027", start:"2027-01-18", end:
 
 export const courses = [
   {
-    id: "beginner", name: "Beginner", fee: 14000, scope: "2 weeks",
+    id: "beginner", name: "Beginner", fee: 13990, scope: "2 weeks",
     label: "Start here · Phones and tablets",
     description: "Learn the building blocks of electronics and practise common phone and tablet repairs.",
     highlights: ["Phone screens, batteries and basic fault finding", "One online week and five supervised workshop days"],
@@ -66,7 +66,7 @@ export function renderAcademyCourses() {
 export function renderAcademyIntakes() {
   return `<section class="academy-intakes" id="intakes" aria-labelledby="intakes-title">
     <div><p class="academy-kicker">Durban workshops · 2027</p><h2 id="intakes-title">Choose your intake.</h2>
-    <p>Two weeks. R14,000 tuition, with a R7,000 deposit after your application is accepted. Planned capacity: 25 students per cohort. Dates, venue and availability are confirmed before payment.</p></div>
+    <p>Two weeks. R13,990 tuition, with a R6,995 deposit after your application is accepted. Planned capacity: 25 students per cohort. Dates, venue and availability are confirmed before payment.</p></div>
     <div class="academy-pathways__cards">${beginnerSchedule.map(c => `
       <article><p class="academy-kicker">${c.month}</p><h3>${c.online.split("–")[0]}–${c.practical.split("–")[1]} 2027</h3>
       <p>Online: ${c.online}<br>Practical: ${c.practical}<br>Apply by: ${c.deadline}<br>Balance due: ${c.balance}</p>
@@ -100,10 +100,10 @@ export function academyCourseSchema() {
 
 export function renderAcademyPage(html) {
   return html
-    .replaceAll("R9,990", "R14,000")
-    .replace("Take-home kit included", "R7,000 deposit · kit included")
+    .replaceAll("R9,990", "R13,990")
+    .replace("Take-home kit included", "R6,995 deposit · kit included")
     .replace("December 2026 · January &amp; February 2027 intakes", "18–29 January · 15–26 February 2027")
-    .replace("At the listed fees, the upgrade from Beginner to Intermediate is R6,000 and Intermediate to Advanced is R7,000.", "Ask admissions for current upgrade pricing and terms.")
+    .replace("At the listed fees, the upgrade from Beginner to Intermediate is R6,000 and Intermediate to Advanced is R6,995.", "Ask admissions for current upgrade pricing and terms.")
     .replace("<option>December 2026</option>", "")
     .replace('<!-- academy-courses -->', renderAcademyCourses())
     .replace('<!-- academy-intakes -->', renderAcademyIntakes())
