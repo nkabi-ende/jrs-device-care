@@ -18,13 +18,16 @@ export const author = {
   ],
   profiles: ["https://github.com/nkabi-ende", "https://za.linkedin.com/in/brandon-tj-nkabinde", "https://brandon-tj-nkabinde.angel-nkabinde73.chatgpt.site/"],
   ventures: [
-    ["KZN AI Solutions", "AI, technology consulting and digital transformation", "https://kznaisolutions.com/"],
-    ["Outcomes", "Prediction market technology and product architecture", "https://outcomes.co.za/"],
-    ["AA Wealth Management", "Life insurance operations, financial services and digital systems", "https://aawealthmanagement.co.za/"],
+    ["KZN AI Solutions", "Product and technology collaboration across AI, digital transformation and software delivery", "https://kznaisolutions.com/"],
+    ["Outcomes", "Co-founder and CEO; prediction market product and platform architecture", "https://outcomes.co.za/"],
+    ["AA Wealth Management", "Operations and innovation leadership across life insurance, financial services and digital systems", "https://aawealthmanagement.co.za/"],
     ["JR’s Device Care", "Electronics repair and practical technical education", "/academy/"],
     ["Fuelr", "Fuel-credit technology for e-hailing drivers", "https://theopenletter.io/p/uber-fuel-credit"],
     ["Block Labs / EdSocio", "Education technology and digital product development", "https://specialprojects.news24.com/young-mandelas-2023-innovation/"],
-    ["TalentScreen Pro", "AI-powered recruitment and candidate assessment", "https://brandon-tj-nkabinde.angel-nkabinde73.chatgpt.site/#work"]
+    ["TalentScreen Pro", "AI-powered recruitment and candidate assessment, developed for EmployMate", "https://brandon-tj-nkabinde.angel-nkabinde73.chatgpt.site/#work"],
+    ["EmployMate", "Former lead product manager for a remote talent marketplace (professional CV)", "https://za.linkedin.com/in/brandon-tj-nkabinde"],
+    ["Verdict", "Product direction and technical implementation (professional portfolio)", "https://brandon-tj-nkabinde.angel-nkabinde73.chatgpt.site/#work"],
+    ["RCG Markets", "Former co-founder, director and product owner; financial technology product delivery (professional CV)", "https://za.linkedin.com/in/brandon-tj-nkabinde"]
   ],
   media: [
     ["The Open Letter — Fuelr and fuel credit", "https://theopenletter.io/p/uber-fuel-credit"],
