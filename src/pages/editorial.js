@@ -48,7 +48,7 @@ export const feature = {
   headline: "Beyond the Classroom: Building South Africa’s Next Generation of Technicians",
   title: "Practical Skills for Unemployed Youth in South Africa",
   description: "Discover how JR’s Device Care Academy aims to empower unemployed youth through practical device repair training, entrepreneurship and technical skills development.",
-  image: "/share/beyond-the-classroom-og.jpg",
+  image: "/share/beyond-the-classroom-og-v2.jpg",
   imageAlt: "Beyond the Classroom — Building South Africa’s Next Generation of Technicians, by Brandon TJ Nkabinde",
   featured: "/service-media/beyond-the-classroom-technical-skills-south-africa.webp",
   category: "Technology, Education & Economic Development",
