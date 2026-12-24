@@ -1,8 +1,9 @@
-import { discoveryPages, discoverySchema } from "../src/pages/discovery.js";
-import { iphonePages, iphoneSchema } from "../src/pages/iphone.js";
+import { getPageSchema } from "../src/lib/routeSchema.js";
+import { discoveryPages } from "../src/pages/discovery.js";
+import { iphonePages } from "../src/pages/iphone.js";
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { academyCourseSchema, renderAcademyPage } from '../src/pages/academyCourses.js';
-import { renderCctvPage, cctvSchema } from '../src/pages/cctvPage.js';
+import { renderAcademyPage } from '../src/pages/academyCourses.js';
+import { renderCctvPage } from '../src/pages/cctvPage.js';
 import { renderFranchisePage } from '../src/pages/franchisePage.js';
 import { renderLandingHeader } from '../src/components/siteHeader.js';
 
@@ -27,43 +28,8 @@ pages.franchise = {
 };
 pages.cctv = { ...readJson('src/pages/cctvMeta.json'), html: renderCctvPage(readJson('src/components/siteChrome.json'), readText('src/pages/cctv.css'), readText('src/pages/cctv.html')) };
 const shell = readFileSync('dist/index.html','utf8');
-const business={'@context':'https://schema.org','@graph':[{'@type':['LocalBusiness','ElectronicsStore'],'@id':origin+'/#business',name:'JRs Device Care',alternateName:"Junior's Device Care",url:origin+'/',logo:origin+'/jrs-logo.jpeg',image:origin+'/jrs-logo.jpeg',telephone:'+27716865256',email:'enquiries@jrsdevicecare.co.za',description:'Phone, tablet, laptop and electronics repair technicians in Newlands West, Durban, offering repairs, training, business servicing and second-hand devices.',address:{'@type':'PostalAddress',addressLocality:'Newlands West',addressRegion:'KwaZulu-Natal',addressCountry:'ZA'},areaServed:[{'@type':'City',name:'Durban'},{'@type':'Place',name:'Newlands West'},{'@type':'AdministrativeArea',name:'KwaZulu-Natal'}],hasOfferCatalog:{'@type':'OfferCatalog',name:'Device Care Services',itemListElement:[{'@type':'OfferCatalog',name:'Phone, tablet, laptop and electronics repairs',url:origin+'/repairs/'},{'@type':'OfferCatalog',name:'Device repair technician training',url:origin+'/academy/'},{'@type':'OfferCatalog',name:'Corporate device servicing',url:origin+'/corporate/'},{'@type':'OfferCatalog',name:'CCTV camera installation',url:origin+'/cctv/'},{'@type':'OfferCatalog',name:'Second-hand devices',url:origin+'/shop/'}]}},{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'JRs Device Care',publisher:{'@id':origin+'/#business'},inLanguage:'en-ZA'}]};
-function getPageSchema(key, page, path) {
-  if (key === 'home') return business;
-  const url = origin + path;
-  const webPage = {
-    '@type': 'WebPage',
-    '@id': url + '#page',
-    name: getPageHead(page, path).title,
-    description: page.description,
-    url,
-    inLanguage: 'en-ZA',
-    isPartOf: { '@id': origin + '/#website' },
-    about: { '@id': origin + '/#business' },
-  };
-  if (key === 'iphone-repair-prices') return { '@context': 'https://schema.org', '@graph': [webPage, iphoneSchema] };
-  const discovery = discoverySchema(key);
-  if (discovery) return discovery;
-  if (key === 'academy') return { '@context': 'https://schema.org', '@graph': [webPage, ...academyCourseSchema()['@graph']] };
-  if (key === 'cctv') return { '@context': 'https://schema.org', '@graph': [webPage, cctvSchema(origin)] };
-  if (key !== 'franchise') return { '@context': 'https://schema.org', ...webPage };
-
-  const breadcrumb = {
-    '@type': 'BreadcrumbList',
-    '@id': url + '#breadcrumbs',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Phone repair franchise', item: url },
-    ],
-  };
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [{ ...webPage, breadcrumb: { '@id': breadcrumb['@id'] } }, breadcrumb],
-  };
-}
-
 const shop = readJson('src/pages/shopMeta.json');
+shop.html = '<!-- site-header --><main class="wrap"><h1>Second-hand devices in Durban</h1><img src="/service-media/jr-desk.webp" width="760" height="504" alt="Discussing tablet condition at the counter"><p>Ask the Newlands West team about pre-owned phones, tablets, laptops and electronics. Confirm current stock, condition and warranty terms before purchase.</p><a href="/contact/?enquiry=sales">Ask about a device</a></main>';
 const routes = [...Object.entries(pages), ['shop', shop]];
 const imagePaths = routes.map(([, page]) => page.image);
 if (new Set(imagePaths).size !== routes.length) throw new Error('Each main page needs a distinct sharing image.');
@@ -87,7 +53,7 @@ for (const [key,p] of routes) {
 }
 const original = readText('public/sitemap.xml');
 const updatedDates = new Map([...routes].filter(([,p])=>p.dateModified).map(([key,p])=>[origin+"/"+key+"/",p.dateModified]));
-updatedDates.set(origin+"/blog/","2026-12-23");
+for (const [key] of routes) if (!key.startsWith("blog/") && !key.startsWith("authors/")) updatedDates.set(origin+(key==="home"?"/":"/"+key+"/"),"2026-12-24");
 const dates = new Map([...original.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?\s*<\/url>/g)].map(m=>[m[1],m[2]]));
 writeFileSync("dist/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+routes.map(([key])=>{const u=origin+(key==="home"?"/":"/"+key+"/");const d=updatedDates.get(u)||dates.get(u);return "  <url><loc>"+u+"</loc>"+(d?"<lastmod>"+d+"</lastmod>":"")+"</url>";}).join("\n")+"\n</urlset>\n");
 const sitemapUrls = [...readText('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -97,3 +63,4 @@ if (new Set(sitemapUrls).size !== canonicalUrls.length || sitemapUrls.length !==
   throw new Error('Sitemap URLs must match the canonical routes.');
 }
 console.log(`Built static content, canonical metadata and schema for ${routes.length} routes.`);
+

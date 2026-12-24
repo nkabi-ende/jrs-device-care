@@ -154,3 +154,27 @@ test('academy popup opens once after the delay and manual CTA can reopen it', as
     disposeAgain();
   } finally { Object.assign(globalThis, before); }
 });
+
+test('admissions requires consent and funding and sends a single internal notice per request', async () => {
+  const {submitEnquiry} = await import('../worker/enquiries.js');
+  const {env,ctx,pending,internal,learners} = setup();
+  env.ENQUIRY_RATE_LIMIT = env.PROSPECTUS_RATE_LIMIT;
+  const id = crypto.randomUUID();
+  const fields = [['Name',lead.name],['Email',lead.email],['Phone',lead.phone],['Location','Durban'],['Interest','Academy training'],['Course level','Beginner'],['Preferred intake','January 2027']];
+  const post = () => submitEnquiry(new Request(origin+'/api/enquiries',{
+    method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
+    body:JSON.stringify({id,source:'academy',fields})
+  }),env,ctx);
+  assert.equal((await post()).status,400);
+  fields.push(['Funding plan','Self-funded']);
+  assert.equal((await post()).status,400);
+  fields.push(['Admissions consent','Yes']);
+  assert.equal((await post()).status,202);
+  await Promise.all(pending);
+  assert.equal((await post()).status,202);
+  await Promise.all(pending);
+  assert.equal(internal.length,1);
+  assert.equal(internal[0].to,'enquiries@jrsdevicecare.co.za');
+  assert.equal(learners.length,0);
+  assert.match(internal[0].text,/Self-funded/);
+});

@@ -1,12 +1,13 @@
+import { getPageSchema } from "../lib/routeSchema.js";
 import { initializeEditorial } from "./editorial.js";
-import { discoveryPages, discoverySchema } from "./discovery.js";
-import { iphonePages, iphoneSchema } from "./iphone.js";
+import { discoveryPages } from "./discovery.js";
+import { iphonePages } from "./iphone.js";
 import { useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { getPageHead } from "../lib/pageHead.js";
 import landingPages from "./landingPages.json";
 import homeHero from "./homeHero.html?raw";
-import { renderAcademyPage, academyCourseSchema } from "./academyCourses.js";
+import { renderAcademyPage } from "./academyCourses.js";
 import businessIndustries from "./businessIndustries.html?raw";
 import siteChrome from "../components/siteChrome.json";
 import franchiseMeta from "./franchiseMeta.json";
@@ -22,7 +23,7 @@ import { initializeSiteMenu, renderLandingHeader } from "../components/siteHeade
 import cctvMeta from "./cctvMeta.json";
 import cctvHtml from "./cctv.html?raw";
 import cctvCss from "./cctv.css?raw";
-import { renderCctvPage, initializeCctv, cctvSchema } from "./cctvPage.js";
+import { renderCctvPage, initializeCctv } from "./cctvPage.js";
 
 const pages = {
   cctv: { ...cctvMeta, html: renderCctvPage(siteChrome, cctvCss, cctvHtml) },
@@ -68,11 +69,9 @@ export default function Index({ page = "home" }: { page?: PageName }) {
   }, [page]);
   return <>
     <Helmet {...getPageHead(content, path)}>
-      {discoverySchema(page) && <script type="application/ld+json">{JSON.stringify(discoverySchema(page))}</script>}
-      {page === "iphone-repair-prices" && <script type="application/ld+json">{JSON.stringify(iphoneSchema)}</script>}
-      {page === "cctv" && <script type="application/ld+json">{JSON.stringify(cctvSchema("https://jrsdevicecare.co.za"))}</script>}
-      {page === "academy" && <script type="application/ld+json">{JSON.stringify(academyCourseSchema())}</script>}
+      <script type="application/ld+json">{JSON.stringify(getPageSchema(page,content,path))}</script>
     </Helmet>
     <div ref={root} className="jrs-home" dangerouslySetInnerHTML={{ __html: html }} />
   </>;
 }
+

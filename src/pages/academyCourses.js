@@ -1,9 +1,10 @@
 import { academy, publisher, breadcrumb } from "../lib/editorialSchema.js";
 import { siteOrigin } from "../lib/pageHead.js";
 
-export const academyIntakes = ["January 2027", "February 2027"];
+
 export const beginnerSchedule = [{month:"January 2027", start:"2027-01-18", end:"2027-01-29", online:"18–22 January", practical:"25–29 January", deadline:"14 January", balance:"15 January"}, {month:"February 2027", start:"2027-02-15", end:"2027-02-26", online:"15–19 February", practical:"22–26 February", deadline:"11 February", balance:"12 February"}];
 
+export const academyIntakes = beginnerSchedule.map(c => c.month);
 export const courses = [
   {
     id: "beginner", name: "Beginner", fee: 13990, scope: "2 weeks",
@@ -42,7 +43,7 @@ export function renderAcademyCourses() {
       <div class="course-kit"><strong>Kit you keep</strong><p>${course.kit}</p></div>
       <div class="course-actions">
         <button class="btn course-enquire" type="button" data-enquire="Academy training" data-course="${course.id}">Enquire for ${course.name}</button>
-        <a class="course-guide-link" href="/academy-media/${course.id}-overview.pdf" download>${course.name} overview (PDF)</a>
+        <a class="course-guide-link" href="/academy-media/${course.id}-overview.pdf?v=2027" download>${course.name} overview (PDF)</a>
       </div>
     </article>`).join("");
 
@@ -66,12 +67,20 @@ export function renderAcademyCourses() {
 export function renderAcademyIntakes() {
   return `<section class="academy-intakes" id="intakes" aria-labelledby="intakes-title">
     <div><p class="academy-kicker">Durban workshops · 2027</p><h2 id="intakes-title">Choose your intake.</h2>
-    <p>Two weeks. R13,990 tuition, with a R6,995 deposit after your application is accepted. Planned capacity: 25 students per cohort. Dates, venue and availability are confirmed before payment.</p></div>
+    <p>Two weeks. ${formatFee(courses[0].fee)} tuition, with a ${formatFee(courses[0].fee/2)} deposit after your application is accepted. Planned capacity: 25 students per cohort. Dates, venue and availability are confirmed before payment.</p></div>
     <div class="academy-pathways__cards">${beginnerSchedule.map(c => `
       <article><p class="academy-kicker">${c.month}</p><h3>${c.online.split("–")[0]}–${c.practical.split("–")[1]} 2027</h3>
       <p>Online: ${c.online}<br>Practical: ${c.practical}<br>Apply by: ${c.deadline}<br>Balance due: ${c.balance}</p>
       <button class="btn lime" type="button" data-enquire="Academy training" data-course="beginner" data-intake="${c.month}">Apply for ${c.month}</button></article>`).join("")}</div>
-    <p><a class="btn outline" href="https://wa.me/27716865256?text=Hi%20JRs%20Academy%2C%20I%20would%20like%20a%20free%20admissions%20consultation.">Request a free admissions consultation</a></p>
+    <p><a class="btn outline" href="/academy/beginner/">Explore the Beginner course ↗</a></p><p><a class="btn outline" data-consultation href="https://wa.me/27716865256?text=Hi%20JRs%20Academy%2C%20I%20would%20like%20a%20free%20admissions%20consultation.">Request a free admissions consultation</a></p>
+  </section>
+  <section class="academy-pathways" id="onboarding" aria-labelledby="onboarding-title">
+    <p class="academy-kicker">Beginner admissions</p><h2 id="onboarding-title">From application to your first workshop</h2>
+    <div class="academy-pathways__cards">
+      <article><h3>1. Apply</h3><p>Choose your intake and keep your reference. Admissions will confirm availability, dates, venue and the refund terms. Applying does not reserve a seat.</p></article>
+      <article><h3>2. Confirm your place</h3><p>After acceptance, sign the agreement and follow the invoice instructions for the 50% deposit. We confirm enrolment only after checking the signed agreement and cleared funds. A payment screenshot is insufficient.</p></article>
+      <article><h3>3. Get ready</h3><p>Check your welcome email for your student ID, balance deadline and online access instructions. Reply privately with your shirt size if requested. Bring your ID to the practical workshop.</p></article>
+    </div><p><a href="/academy/onboarding/">View your full onboarding checklist ↗</a></p><p>Need help? <a href="mailto:enquiries@jrsdevicecare.co.za">Email admissions</a> with your reference. Never share a password, PIN or bank login.</p>
   </section>
   <section class="academy-pathways" aria-labelledby="starter-package-title">
     <div><p class="academy-kicker">Learn · Repair · Build</p><h2 id="starter-package-title">More than a training course.</h2><p>Our enhanced Beginner package is designed to help you continue practising after the workshop. Confirm final inclusions with admissions before enrolling.</p></div>
@@ -100,11 +109,7 @@ export function academyCourseSchema() {
 
 export function renderAcademyPage(html) {
   return html
-    .replaceAll("R9,990", "R13,990")
     .replace("Take-home kit included", "R6,995 deposit · kit included")
-    .replace("December 2026 · January &amp; February 2027 intakes", "18–29 January · 15–26 February 2027")
-    .replace("At the listed fees, the upgrade from Beginner to Intermediate is R6,000 and Intermediate to Advanced is R7,000.", "Ask admissions for current upgrade pricing and terms.")
-    .replace("<option>December 2026</option>", "")
     .replace('<!-- academy-courses -->', renderAcademyCourses())
     .replace('<!-- academy-intakes -->', renderAcademyIntakes())
     .replace('<a class="btn outline" href="#curriculum">Compare all courses</a>',
@@ -112,3 +117,4 @@ export function renderAcademyPage(html) {
     .replace('<a class="academy-hero__intakes" href="#intakes">', '<a class="academy-hero__intakes" href="#curriculum">Compare all courses</a> · <a class="academy-hero__intakes" href="#intakes">')
     .replace('>Get the prospectus</button>', '>Download 16-page prospectus</button>');
 }
+

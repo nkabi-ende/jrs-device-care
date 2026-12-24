@@ -1,3 +1,4 @@
+import { getPageSchema } from "../lib/routeSchema.js";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -37,7 +38,7 @@ const Shop = () => {
 
   return (
     <>
-      <Helmet {...getPageHead(shopMeta, "/shop/")} />
+      <Helmet {...getPageHead(shopMeta, "/shop/")}><script type="application/ld+json">{JSON.stringify(getPageSchema("shop",shopMeta,"/shop/"))}</script></Helmet>
 
       <Header />
       <main className="min-h-screen bg-background pt-24 pb-20">
@@ -49,12 +50,12 @@ const Shop = () => {
             <CartDrawer />
           </div>
 
-          <header className="mb-10 max-w-2xl">
+          <header className="mb-10 grid md:grid-cols-2 items-center gap-6"><div>
             <h1 className="font-display text-4xl md:text-5xl font-bold mb-3">Second-hand devices in Durban.<br />Your next chapter.</h1>
             <p className="text-muted-foreground text-lg">
               Shop available pre-owned phones, tablets, laptops and electronics from JRs Device Care in Newlands West, Durban. Review each device's condition, specifications, availability and any applicable warranty terms before purchasing.
             </p>
-          </header>
+          </div><img width="760" height="504" className="w-full rounded-2xl" src="/service-media/jr-desk.webp" alt="A technician discussing tablet condition at the counter" /></header>
 
           <div className="mb-8 rounded-xl border border-border bg-card/60 p-4 text-sm text-muted-foreground"><strong className="text-foreground">Shop with clarity.</strong> Listings are sourced from our Shopify catalogue. Stock and prices are subject to availability; inspect product condition and warranty details, and contact us if anything is unclear. <a className="underline text-foreground" href="/contact/?enquiry=sales">Ask about a device</a>.</div>
           <div className="flex flex-wrap gap-2 mb-8">

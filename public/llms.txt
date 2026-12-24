@@ -34,7 +34,7 @@ Website: https://jrsdevicecare.co.za/
 
 ## Academy and repair pricing
 
-JRs Device Care Technician courses are Beginner (R9,990, 2 weeks), Intermediate (R15,990 total, 4 weeks) and Advanced (R22,990 total, 6 weeks). Each stage combines an online theory week with five facilitator-led workshop days in Durban. All levels include a take-home kit, Technician Playbook and individual assessment. Enquire for the December 2026, January 2027 or February 2027 intake.
+JRs Device Care Technician courses are Beginner (R13,990, R6,995 deposit, 2 weeks), Intermediate (R15,990 total, 4 weeks) and Advanced (R22,990 total, 6 weeks). Each stage combines an online theory week with five facilitator-led workshop days in Durban. All levels include a take-home kit, Technician Playbook and individual assessment. Enquire for the January 2027 or February 2027 intake.
 
 Academy: enquiries@jrsdevicecare.co.za
 Corporate: enquiries@jrsdevicecare.co.za
@@ -46,3 +46,9 @@ Repair prices are guides, subject to current model-specific quotation.
 
 - https://jrsdevicecare.co.za/blog/practical-skills-youth-employment-south-africa/ — Beyond the Classroom: practical skills and youth employment, by Brandon TJ Nkabinde.
 - https://jrsdevicecare.co.za/authors/brandon-tj-nkabinde/ — Author profile, product architecture, AI development and life insurance operations.
+
+## Service and admissions guides
+- https://jrsdevicecare.co.za/phone-screen-repairs-durban/ — Screen symptoms, parts and repair quotes in Newlands West.
+- https://jrsdevicecare.co.za/corporate/fleet-repairs/ — Device inventory and batch repair enquiries for businesses in Durban and KZN.
+- https://jrsdevicecare.co.za/academy/beginner/ — Beginner course schedule, applications and fee breakdown.
+- https://jrsdevicecare.co.za/academy/onboarding/ — Student checklist, payment verification and preparation.

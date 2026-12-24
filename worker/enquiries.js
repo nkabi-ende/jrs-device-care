@@ -9,6 +9,7 @@ const createTable = `CREATE TABLE IF NOT EXISTS ${table} (
 
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const topics = {
+  academy: "Academy admissions",
   intake: "Website intake",
   cctv: "CCTV installation quote",
   franchise: "Franchise enquiry",
@@ -54,6 +55,8 @@ function enquiryFrom(body) {
       (body.source === "intake" && (!email || !fields.has("Interest") || !fields.has("Location"))) ||
       (body.source === "cctv" && ["Location", "Property", "Camera count", "Service"].some(label => !fields.has(label))) ||
       (body.source === "franchise" && ["Location", "Partner type", "Site status", "Experience"].some(label => !fields.has(label)))) return null;
+  if (body.source === 'academy' && (!email || fields.get('Admissions consent') !== 'Yes' ||
+      ['Interest','Location','Course level','Preferred intake','Funding plan'].some(key => !fields.has(key)))) return null;
   return { source: body.source, fields: [...fields] };
 }
 

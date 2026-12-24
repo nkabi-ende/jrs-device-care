@@ -427,3 +427,41 @@ html:has(.academy-page) { scroll-padding-top: 0; }
 .jrs-home #prospectus-dialog input { box-sizing:border-box; min-height:44px; }
 .jrs-home #prospectus-dialog [role=status] { margin:12px 0 0; line-height:1.5; font-size:.875rem; overflow-wrap:anywhere; }
 .jrs-home #prospectus-dialog [role=status] a { color:#0c203c; font-weight:700; text-decoration:underline; }
+
+.jrs-home #onboarding {display:block;overflow-wrap:anywhere}
+.jrs-home #onboarding .academy-pathways__cards {margin:1.5rem 0}
+.jrs-home #status {overflow-wrap:anywhere}
+.jrs-home #serviceDetails input[type=checkbox] {min-height:20px;height:20px;accent-color:#0b1f3a}
+.jrs-home #intakes .btn {white-space:normal;text-align:center;max-width:100%}
+.jrs-home #intakes .academy-pathways__cards .btn {margin-top:1rem}
+@media(min-width:900px){.jrs-home #onboarding .academy-pathways__cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.jrs-home .jr-guide {padding-block:clamp(30px,5vw,72px);color:#0b1f3a;overflow-wrap:anywhere}
+.jr-guide nav {font-size:.92rem;margin-bottom:2rem}
+.jr-guide nav a,.jr-guide .actions a:not(.btn) {text-decoration:underline;text-underline-offset:4px}
+.jrs-home .jr-split,.jrs-home .jr-summary {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(22px,4vw,64px);padding-block:clamp(28px,5vw,70px)}
+.jrs-home .jr-split>* {min-width:0}
+.jrs-home .jr-split .page-intro {padding:0}
+.jrs-home .jr-split h1 {font-size:clamp(2.2rem,4.6vw,4.6rem);line-height:1.03;letter-spacing:-.045em;margin:1rem 0}
+.jrs-home .jr-split img,.jrs-home .jr-kit img {width:100%;height:auto;aspect-ratio:760/504;object-fit:cover;border-radius:5px 28px 5px 5px}
+.jr-kit {margin:0}.jr-kit figcaption {font-size:.8rem;margin-top:.6rem}
+.jrs-home .jr-guide h2 {font-size:clamp(1.8rem,3.3vw,3rem);line-height:1.1;margin:0 0 1.4rem;letter-spacing:-.035em}
+.jrs-home .jr-guide p,.jrs-home .jr-guide dd {font-size:1.04rem;line-height:1.6;margin:.7em 0}
+.jr-guide .actions {display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.jrs-home .jr-guide .btn {white-space:normal;text-align:center}
+.jrs-home .jr-guide .btn.lime {background:#ffb61a;color:#0b1f3a}
+.jrs-home .jr-steps,.jrs-home .jr-next {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.jrs-home .jr-steps article,.jrs-home .jr-next a {padding:clamp(18px,2.4vw,34px);background:#fffdf8;border:1px solid #ded9cf;border-radius:5px 20px 5px 5px}
+.jr-steps span {display:inline-block;border-bottom:3px solid #ffb61a;font-weight:700;margin-bottom:1rem}
+.jrs-home .jr-guide h3 {font-size:1.4rem;line-height:1.18;margin:0}
+.jrs-home .jr-summary {margin-block:clamp(32px,5vw,70px);padding:clamp(20px,4vw,56px);background:#0b1f3a;border-radius:5px 26px 5px 5px;color:#fff}
+.jrs-home .jr-summary :is(h2,p,dd) {color:#faf7f0}
+.jr-summary dl {margin:0}.jr-summary dl div {border-top:1px solid #41536a;padding-top:.8rem}.jr-summary dt {font-weight:700;color:#ffbd34}
+.jr-dates {scroll-margin-top:100px}.jr-dates article {display:grid;grid-template-columns:1.1fr repeat(3,1fr) auto;align-items:center;gap:1rem;border-top:1px solid #cac6be;padding:1rem 0}
+.jrs-home .jr-next {margin-block:2.5rem}.jrs-home .jr-next a {display:flex;justify-content:space-between;gap:.7rem;align-items:center;color:#0b1f3a;font-size:1.06rem;font-weight:700;text-decoration:none}
+.jrs-home .jr-next a:hover,.jrs-home .jr-next a:focus-visible {background:#ffbd34}
+@media(max-width:950px){.jr-dates article{grid-template-columns:1fr 1fr}.jr-dates h3{grid-column:1/-1}}
+@media(max-width:760px){.jrs-home :is(.jr-split,.jr-steps,.jr-summary,.jr-next){grid-template-columns:minmax(0,1fr)}.jr-dates article{gap:.45rem}.jr-dates .btn{grid-column:1/-1}.jr-guide .actions .btn{width:100%}.jrs-home .jr-next{gap:.5rem}}
+.jrs-home .jr-faults section {display:flex;align-items:flex-start;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #cfc9bc}
+.jrs-home .jr-faults strong {background:#0b1f3a;color:#ffbd34;padding:.5rem .75rem;border-radius:.3rem}
+.jrs-home .jr-faults h2 {margin:0 0 .5rem}
+.jrs-home .jr-faults p {margin:0}

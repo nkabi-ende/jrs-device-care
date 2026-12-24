@@ -17,6 +17,10 @@ const AppRoutes = () => {
   useCartSync();
   return (
     <Routes>
+      <Route path="/academy/beginner" element={<Index page="academy/beginner" />} />
+      <Route path="/academy/onboarding" element={<Index page="academy/onboarding" />} />
+      <Route path="/corporate/fleet-repairs" element={<Index page="corporate/fleet-repairs" />} />
+      <Route path="/phone-screen-repairs-durban" element={<Index page="phone-screen-repairs-durban" />} />
       <Route path="/blog/practical-skills-youth-employment-south-africa" element={<Index page="blog/practical-skills-youth-employment-south-africa" />} />
       <Route path="/authors/brandon-tj-nkabinde" element={<Index page="authors/brandon-tj-nkabinde" />} />
       <Route path="/blog" element={<Index page="blog" />} />
@@ -56,3 +60,4 @@ const App = () => (
 );
 
 export default App;
+

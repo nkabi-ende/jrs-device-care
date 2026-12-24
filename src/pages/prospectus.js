@@ -1,4 +1,4 @@
-const guidePath = '/academy-media/course-guide.pdf';
+const guidePath = '/academy-media/course-guide.pdf?v=2027-13990';
 const filename = 'JRs-Academy-Prospectus.pdf';
 const popupKey = 'jrs-academy-prospectus-v2';
 
@@ -110,10 +110,10 @@ export function initializeProspectus() {
 
   const query = new URLSearchParams(window.location.search);
   if (query.get('prospectus') === '1') open();
-  else if (!query.has('enquiry') && !seenThisSession()) {
+  else if (!window.location.hash && !query.has('enquiry') && !seenThisSession()) {
     // Let visitors see the Academy page first. Don't interrupt another open dialogue.
     timer = setTimeout(() => {
-      if (!document.hidden && !document.querySelector('dialog[open]')) open();
+      if (!document.hidden && !window.location.hash && !document.querySelector('dialog[open]')) open();
     }, 4500);
   }
   return () => {
@@ -127,3 +127,4 @@ export function initializeProspectus() {
     form.removeEventListener('submit', download);
   };
 }
+

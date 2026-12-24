@@ -9,6 +9,7 @@ export function initializeEnquiryForm(form, status, source) {
   const buttons = [...form.querySelectorAll('[type="submit"]')];
   const controller = new AbortController();
   let lastPayload;
+  let measured;
   let id;
 
   async function send(event) {
@@ -17,7 +18,10 @@ export function initializeEnquiryForm(form, status, source) {
     const continueOnWhatsApp = event.submitter?.hasAttribute("data-whatsapp");
 
     const fields = enquiryFields(form);
-    const payload = JSON.stringify(fields);
+    const academy = form.querySelector('#funding');
+    const channel = academy ? 'academy' : source;
+    const measure = form.querySelector('[data-measure]')?.checked;
+    const payload = JSON.stringify([channel,fields]);
     if (lastPayload !== payload) {
       id = crypto.randomUUID();
       lastPayload = payload;
@@ -29,7 +33,7 @@ export function initializeEnquiryForm(form, status, source) {
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, source, fields }),
+        body: JSON.stringify({ id, source: channel, fields }),
         signal: controller.signal,
       });
       const result = await response.json();
@@ -39,9 +43,24 @@ export function initializeEnquiryForm(form, status, source) {
         return;
       }
       status.textContent = "Enquiry received. Your reference is " + result.reference + ".";
+      if (academy) {
+        status.textContent = 'Request received. Save your reference ' + result.reference + '. Your place is not yet confirmed. ';
+        const steps = document.createElement('a');
+        steps.href = '/academy/onboarding/';
+        steps.textContent = 'Review next steps';
+        steps.onclick = () => form.closest('dialog')?.close();
+        status.append(steps);
+        if (measure && measured !== result.reference) {
+          measured = result.reference;
+          try {
+            window.gtag?.('event','academy_enquiry');
+            window.fbq?.('trackCustom','AcademyEnquiry');
+          } catch { /* Analytics must not prevent a receipt. */ }
+        }
+      }
       if (continueOnWhatsApp) {
         const link = document.createElement("a");
-        const details = fields.map(([label, value]) => label + ": " + value);
+        const details = academy ? [] : fields.map(([label, value]) => label + ": " + value);
         const message = ["Hi JRs Device Care, I'd like to follow up on my enquiry.", "Reference: " + result.reference,
           "", ...details].join("\n");
         link.href = "https://wa.me/27716865256?text=" + encodeURIComponent(message);
@@ -64,3 +83,4 @@ export function initializeEnquiryForm(form, status, source) {
     form.removeEventListener("submit", send);
   };
 }
+

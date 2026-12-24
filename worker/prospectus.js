@@ -10,7 +10,7 @@ const createLearnerTable = `CREATE TABLE IF NOT EXISTS ${learnerTable} (
   sent_at INTEGER
 )`;
 const maxAttempts = 5;
-const guideUrl = "https://jrsdevicecare.co.za/academy-media/course-guide.pdf";
+const guideUrl = "https://jrsdevicecare.co.za/academy-media/course-guide.pdf?v=2027-13990";
 const filename = "JRs-Academy-Prospectus.pdf";
 const createTable = `CREATE TABLE IF NOT EXISTS ${table} (
   id TEXT PRIMARY KEY, full_name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT NOT NULL,
@@ -208,3 +208,4 @@ export async function downloadProspectus(request, env, ctx) {
     "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
   } });
 }
+

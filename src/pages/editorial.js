@@ -108,13 +108,13 @@ const body = `
 <p>And we are only getting started.</p>`;
 export const wordCount = body.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
 export const byline = date => `<p class="eyebrow">By <a href="${authorPath}">${author.name}</a> · <time datetime="${date}">${new Intl.DateTimeFormat("en-ZA", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(date))}</time></p>`;
-export const featureCard = `<section class="editorial-card"><a href="${articlePath}"><img src="${feature.featured}" width="1600" height="900" loading="lazy" alt="Editorial illustration of trainees learning electronics repair in a workshop"><h2>${feature.headline}</h2></a>${byline(feature.datePublished)}<p>${feature.description}</p><a class="btn lime" href="${articlePath}">Read the article ↗</a></section>`;
+export const featureCard = `<section class="editorial-card"><a href="${articlePath}"><img data-workshop src="${feature.featured}" width="1600" height="900" loading="lazy" alt="Editorial illustration of trainees learning electronics repair in a workshop"><h2>${feature.headline}</h2></a>${byline(feature.datePublished)}<p>${feature.description}</p><a class="btn lime" href="${articlePath}">Read the article ↗</a></section>`;
 export const editorialLink = `<p class="editorial-callout"><a href="${articlePath}">Beyond the Classroom: Building South Africa’s Next Generation of Technicians ↗</a></p>`;
 export function renderFeature() {
   const url = "https://jrsdevicecare.co.za" + articlePath;
   return `<article><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav><p class="eyebrow">${feature.category}</p>
   <h1>${feature.headline}</h1>${byline(feature.datePublished)}<p class="eyebrow">${Math.ceil(wordCount/220)} min read</p>
-  <figure><img src="${feature.featured}" width="1600" height="900" fetchpriority="high" alt="Young South African trainees working on smartphone electronics with a facilitator in a technical workshop"><figcaption>AI-generated editorial illustration; not actual Academy learners.</figcaption></figure>
+  <figure><img data-workshop src="${feature.featured}" width="1600" height="900" loading="eager" fetchpriority="high" alt="Young South African trainees working on smartphone electronics with a facilitator in a technical workshop"><figcaption>AI-generated editorial illustration; not actual Academy learners.</figcaption></figure>
   <div class="editorial-share" aria-label="Share article"><button type="button" data-share="native" hidden>Share</button><a data-share="whatsapp" href="https://wa.me/?text=${encodeURIComponent(feature.headline+" "+url)}">WhatsApp</a><a data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">LinkedIn</a><button type="button" data-share="copy">Copy link</button><span role="status" aria-live="polite" data-share-status></span></div>
   ${body}
   <aside class="editorial-cta"><h2>Be Part of the Next Generation</h2><p>JR’s Device Care Academy offers practical electronic device repair training through Beginner, Intermediate and Advanced programmes, combining structured learning with hands-on workshop experience.</p><p>Whether you are an aspiring technician, an unemployed young person, an entrepreneur or an organisation looking to invest in skills development, we invite you to explore our Academy and become part of this vision.</p><p><strong>Learn a skill. Create opportunity. Build your future.</strong></p>
@@ -127,8 +127,17 @@ export function renderAuthor() {
   return `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Author</nav><p class="eyebrow">Author profile</p><h1>${author.name}</h1><p><strong>${author.designation}</strong></p><p>${author.location}</p>${author.bio.map(p=>`<p>${p}</p>`).join("")}<h2>Areas of expertise</h2><ul>${author.expertise.map(x=>`<li>${x}</li>`).join("")}</ul><h2>Professional ventures and projects</h2><ul>${author.ventures.map(([n,d,u])=>`<li><a href="${u}"><strong>${n}</strong></a> — ${d}</li>`).join("")}</ul><h2>Professional profiles</h2><ul>${author.profiles.map((u,i)=>`<li><a href="${u}">${["GitHub","LinkedIn","Product portfolio"][i]}</a></li>`).join("")}</ul><h2>Media references</h2><ul>${author.media.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join("")}</ul><h2>Published insights</h2>${featureCard}<p><a href="/blog/iphone-duo-review/">iPhone Duo review: would you open it often enough?</a></p>`;
 }
 export function initializeEditorial(root, page) {
-  if (!root || ![articleSlug, authorSlug].includes(page)) return;
+  if (!root || ![articleSlug, authorSlug, 'blog'].includes(page)) return;
   const controller = new AbortController();
+  for (const img of root.querySelectorAll('img[data-workshop]')) {
+    const fallback = () => {
+      if (img.getAttribute('src') !== feature.featured) return;
+      img.src = '/service-media/beyond-the-classroom-workshop.jpg';
+    };
+    img.addEventListener('error', fallback, {once:true, signal:controller.signal});
+    if (img.complete && !img.naturalWidth) fallback();
+  }
+  if (page === 'blog') return () => controller.abort();
   const track = (event, params={}) => { if (typeof window.gtag === "function") window.gtag("event",event,{content_slug:page,...params}); };
   track(page === authorSlug ? "author_profile_view" : "article_view");
   const native = root.querySelector('[data-share="native"]');
@@ -149,3 +158,4 @@ export function initializeEditorial(root, page) {
   }, {signal:controller.signal});
   return () => controller.abort();
 }
+

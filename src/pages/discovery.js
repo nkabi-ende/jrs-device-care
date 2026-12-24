@@ -1,3 +1,4 @@
+import { serviceGuides } from "./serviceGuides.js";
 import { author, authorSlug, articleSlug, authorPath, feature, featureCard, renderFeature, renderAuthor, byline as authorByline } from "./editorial.js";
 import { editorialSchema } from "../lib/editorialSchema.js";
 import { siteOrigin } from "../lib/pageHead.js";
@@ -36,7 +37,7 @@ const article = `<article>
 const services = {
   "laptop-repairs-durban": {
     card:"laptop", description:"Laptop won’t charge, screen gone blank or keys sticking? Get a model-specific repair quote from JRs Device Care in Newlands West, Durban.",
-    name:"Laptop repairs", image:"/service-media/business-device-support.jpg",
+    name:"Laptop repairs", image:"/service-media/jr-laptop.webp",
     intro:"A laptop that only runs on its charger needs a different assessment from one that powers on with a blank screen. Tell our Newlands West team what happens when you press the power button.",
     questions:[
       ["Does it charge or switch on?", "Tell us whether any lights come on, whether the fan starts and whether the laptop switches off when unplugged. Include the charger model if you know it."],
@@ -46,7 +47,7 @@ const services = {
   },
   "electronics-repairs-durban": {
     card:"electronics", description:"Tablet screen cracked or console losing power? Send your model and symptoms to JRs Device Care in Newlands West, Durban to check repair options.",
-    name:"Tablet and electronics repairs", image:"/service-media/academy-bench-practice.webp",
+    name:"Tablet and electronics repairs", image:"/service-media/jr-desk.webp",
     intro:"Have a tablet, console or other electronic device that needs attention? Send the model and symptoms to our Newlands West workshop so we can confirm whether we service it before you travel.",
     questions:[
       ["Tablet screen or touch problem?", "Tell us whether the image is visible and which parts of the screen respond. Include the model code so we can check the correct screen assembly."],
@@ -74,24 +75,24 @@ export function discoveryPages(pages) {
 .journal a:not(.btn){text-decoration:underline;text-underline-offset:4px}
 .journal img{width:100%;height:auto;border-radius:22px;margin:14px 0}
 .journal .eyebrow{font-size:13px;flex-wrap:wrap}
-.journal p,.journal li{color:#343a32}
+.journal p,.journal li{color:#233550}
 .journal nav,.editorial-share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
 .journal figure{margin:0}.journal figcaption{font-size:13px;color:#535b50}
-.editorial-share button,.editorial-share a{border:1px solid #a6ae9c;background:transparent;border-radius:5px;padding:10px;font-size:14px;text-decoration:none!important}
-.editorial-cta,.editorial-card{padding:clamp(16px,4vw,32px);border:1px solid #c8cfbd;border-radius:14px;background:#e9eddf;margin:30px 0}
+.editorial-share button,.editorial-share a{border:1px solid #9fabb7;background:transparent;border-radius:5px;padding:10px;font-size:14px;text-decoration:none!important}
+.editorial-cta,.editorial-card{padding:clamp(16px,4vw,32px);border:1px solid #d9d3c5;border-radius:14px;background:#fdfaf3;margin:30px 0}
 .journal ul{padding-left:25px}.journal{overflow-wrap:anywhere}.journal [hidden]{display:none}
-.journal a:focus-visible,.journal button:focus-visible{outline:3px solid #657d12;outline-offset:3px}
+.journal a:focus-visible,.journal button:focus-visible{outline:3px solid #0b456b;outline-offset:3px}
 </style>${body}</main>`);
   const extra = Object.fromEntries(Object.entries(services).map(([key,s])=>[key,{
     title:s.name+" in Newlands West, Durban | JRs Device Care",description:s.description,image:`/share/${s.card}-v1.jpg`,imageAlt:`JRs Device Care — ${s.name} in Newlands West, Durban`,
     html:render(`<a href="/repairs/">← All repairs</a><h1>${s.name} in Newlands West, Durban</h1><p>${s.intro}</p>
     <button class="btn lime" data-enquire="${s.topic}">Request a repair quote ↗</button>
-    <img src="${s.image}" alt="">
-    ${s.questions.map(([q,a])=>`<h2>${q}</h2><p>${a}</p>`).join("")}
+    <img src="${s.image}" alt="${s.name} at the workshop" width="760" height="504" fetchpriority="high">
+    <div class="jr-faults">${s.questions.map(([q,a],i)=>`<section><strong>0${i+1}</strong><div><h2>${q}</h2><p>${a}</p></div></section>`).join("")}</div>
     <h2>How much will it cost?</h2><p>We quote after checking the model, fault and parts needed. Choose email or WhatsApp in the enquiry form, or <a href="/contact/">contact the workshop</a> to arrange a drop-off.</p>
     <button class="btn lime" data-enquire="${s.topic}">Start my enquiry ↗</button>`)
   }]));
-  return {...extra,
+  return {...extra,...serviceGuides(pages.pricing.html),
     repairs:{...pages.repairs,description:"Cracked screen, weak battery or charging fault? Get a phone or iPhone repair quote from JRs Device Care in Newlands West, Durban.",title:"Phone & iPhone Repairs in Newlands West, Durban | JRs Device Care",
       html:pages.repairs.html.replace("Keep the device.<br>Lose the problem.","Phone &amp; iPhone repairs<br>in Newlands West, Durban")
       .replace("<h3>Laptops</h3>",'<h3><a href="/laptop-repairs-durban/">Laptop repairs ↗</a></h3>')
@@ -106,3 +107,4 @@ export function discoveryPages(pages) {
     "blog/iphone-duo-review":{datePublished:"2026-12-18",dateModified:"2026-12-23",category:"Device reviews",authorPath,title:headline+" | JRs Device Care",description:summary,image:"/share/duo-review-v1.jpg",imageAlt:"JRs Device Care — iPhone Duo review by Brandon TJ Nkabinde",html:render(article.replace("</article>", `<h2>Related insight</h2><p><a href="/${articleSlug}/">${feature.headline}</a></p></article>`))}
   };
 }
+
